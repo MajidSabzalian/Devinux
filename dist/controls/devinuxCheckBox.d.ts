@@ -1,0 +1,57 @@
+import { devinux, d } from '../base/devinux.js';
+export declare class devinuxCheckBoxOption {
+    checked: boolean;
+    label: string;
+    indeterminate: boolean;
+    disabled: boolean;
+    value: string;
+    name: string;
+    rtl: boolean;
+    dir: 'ltr' | 'rtl' | 'auto';
+    className: string;
+    style: Record<string, string>;
+    onClick?: (e: MouseEvent) => void;
+    onChange?: (e: Event) => void;
+    onFocus?: (e: FocusEvent) => void;
+    onBlur?: (e: FocusEvent) => void;
+    onKeyDown?: (e: KeyboardEvent) => void;
+}
+export declare class devinuxCheckBox extends devinux {
+    option: devinuxCheckBoxOption;
+    private inputElement;
+    constructor(option?: Partial<devinuxCheckBoxOption>);
+    setChecked(checked: boolean): this;
+    getChecked(): boolean;
+    setLabel(value: string): this;
+    getLabel(): string;
+    setIndeterminate(indeterminate: boolean): this;
+    getIndeterminate(): boolean;
+    setDisabled(disabled: boolean): this;
+    getDisabled(): boolean;
+    setValue(value: string): this;
+    getValue(): string;
+    setName(value: string): this;
+    getName(): string;
+    setRtl(rtl: boolean): this;
+    getRtl(): boolean;
+    toggle(): this;
+    check(): this;
+    uncheck(): this;
+    focus(): this;
+    blur(): this;
+    refresh(): void;
+    render(): d;
+    sample(): d;
+    private refreshChecked;
+    private refreshLabel;
+    private refreshIndeterminate;
+    private refreshDisabled;
+    private refreshValue;
+    private refreshName;
+    private refreshRtl;
+    protected bindEvents(): void;
+    static create(option?: Partial<devinuxCheckBoxOption>): devinuxCheckBox;
+    static checked(option?: Partial<devinuxCheckBoxOption>): devinuxCheckBox;
+    static unchecked(option?: Partial<devinuxCheckBoxOption>): devinuxCheckBox;
+    static disabled(option?: Partial<devinuxCheckBoxOption>): devinuxCheckBox;
+}

@@ -1,0 +1,1649 @@
+// Devinux UI Toolkit - Dock styles (ported from the Dock framework)
+// Ship as part of default.css: `@use 'dock';`
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/tokens.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Design tokens                                                             */
+/* Every component reads colors from these variables, so theming never needs  */
+/* component-specific overrides.                                             */
+/* ------------------------------------------------------------------------- */
+
+.dock-root {
+  --dock-font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --dock-font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --dock-font-size: 13px;
+  --dock-font-size-sm: 11.5px;
+  --dock-tabbar-height: 34px;
+  --dock-rail-size: 28px;
+  --dock-splitter-size: 6px;
+  --dock-float-titlebar-height: 34px;
+  --dock-radius: 4px;
+  --dock-radius-lg: 7px;
+  --dock-accent: #0066b8;
+  --dock-accent-soft: rgba(0, 102, 184, 0.14);
+  --dock-accent-strong: #0078d4;
+  --dock-focus-ring: 0 0 0 2px var(--dock-surface), 0 0 0 4px var(--dock-accent);
+  --dock-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --dock-shadow-md: 0 8px 22px rgba(0, 0, 0, 0.2);
+  --dock-shadow-lg: 0 18px 54px rgba(0, 0, 0, 0.32);
+  --dock-anim-duration: 180ms;
+  --dock-anim-ease: cubic-bezier(0.2, 0, 0, 1);
+  --dock-drag-ghost-bg: rgba(31, 35, 40, 0.92);
+  --dock-drag-ghost-fg: #ffffff;
+  --dock-danger: #c42b1c;
+  --dock-danger-soft: rgba(196, 43, 28, 0.12);
+  --dock-success: #107c10;
+  --dock-warning: #9d5d00;
+  --dock-guide: #0078d4;
+  --dock-guide-fill: rgba(0, 120, 212, 0.22);
+  --dock-guide-edge-fill: rgba(0, 120, 212, 0.16);
+  --dock-guide-border: rgba(0, 120, 212, 0.9);
+  --dock-scrollbar: rgba(0, 0, 0, 0.28);
+  --dock-scrollbar-hover: rgba(0, 0, 0, 0.45);
+}
+
+.dock-theme-light {
+  color-scheme: light;
+  --dock-bg: #f3f3f3;
+  --dock-surface: #ffffff;
+  --dock-surface-alt: #f8f8f8;
+  --dock-surface-sunken: #f0f0f0;
+  --dock-editor: #ffffff;
+  --dock-fg: #1f2328;
+  --dock-fg-muted: #616161;
+  --dock-fg-subtle: #8a8a8a;
+  --dock-border: #d6d6d6;
+  --dock-border-subtle: #e5e5e5;
+  --dock-border-strong: #b9b9b9;
+  --dock-tabbar-bg: #ececec;
+  --dock-tab-bg-hover: rgba(0, 0, 0, 0.055);
+  --dock-tab-active-bg: #ffffff;
+  --dock-tab-active-fg: #161616;
+  --dock-hover: rgba(0, 0, 0, 0.06);
+  --dock-hover-strong: rgba(0, 0, 0, 0.1);
+  --dock-selected: rgba(0, 102, 184, 0.12);
+  --dock-autohide-bg: #e7e7e7;
+  --dock-autohide-fg: #4f4f4f;
+  --dock-splitter: #d0d0d0;
+  --dock-splitter-hover: #0078d4;
+  --dock-menu-bg: #ffffff;
+  --dock-menu-border: #c8c8c8;
+  --dock-titlebar-bg: #f6f6f6;
+  --dock-empty-fg: #b0b0b0;
+  --dock-code-bg: #ffffff;
+  --dock-row-alt: #f7f7f7;
+  --dock-error-fg: #a4262c;
+  --dock-warning-fg: #8a5300;
+}
+
+.dock-theme-dark {
+  color-scheme: dark;
+  --dock-bg: #181818;
+  --dock-surface: #1f1f1f;
+  --dock-surface-alt: #252526;
+  --dock-surface-sunken: #141414;
+  --dock-editor: #1e1e1e;
+  --dock-fg: #d4d4d4;
+  --dock-fg-muted: #a0a0a0;
+  --dock-fg-subtle: #777777;
+  --dock-border: #303030;
+  --dock-border-subtle: #272727;
+  --dock-border-strong: #454545;
+  --dock-tabbar-bg: #252526;
+  --dock-tab-bg-hover: rgba(255, 255, 255, 0.07);
+  --dock-tab-active-bg: #1e1e1e;
+  --dock-tab-active-fg: #ffffff;
+  --dock-hover: rgba(255, 255, 255, 0.08);
+  --dock-hover-strong: rgba(255, 255, 255, 0.14);
+  --dock-selected: rgba(77, 170, 252, 0.16);
+  --dock-autohide-bg: #1b1b1b;
+  --dock-autohide-fg: #c7c7c7;
+  --dock-splitter: #2c2c2c;
+  --dock-splitter-hover: #4daafc;
+  --dock-menu-bg: #252526;
+  --dock-menu-border: #454545;
+  --dock-titlebar-bg: #202020;
+  --dock-empty-fg: #5c5c5c;
+  --dock-code-bg: #1e1e1e;
+  --dock-row-alt: #232323;
+  --dock-error-fg: #f48771;
+  --dock-warning-fg: #cca700;
+  --dock-accent: #4daafc;
+  --dock-accent-soft: rgba(77, 170, 252, 0.16);
+  --dock-accent-strong: #4daafc;
+  --dock-focus-ring: 0 0 0 2px var(--dock-surface), 0 0 0 4px var(--dock-accent);
+  --dock-drag-ghost-bg: rgba(12, 12, 12, 0.94);
+  --dock-danger: #f48771;
+  --dock-danger-soft: rgba(244, 135, 113, 0.14);
+  --dock-success: #89d185;
+  --dock-warning: #cca700;
+  --dock-guide: #4daafc;
+  --dock-guide-fill: rgba(77, 170, 252, 0.22);
+  --dock-guide-edge-fill: rgba(77, 170, 252, 0.18);
+  --dock-guide-border: rgba(77, 170, 252, 0.95);
+  --dock-scrollbar: rgba(255, 255, 255, 0.22);
+  --dock-scrollbar-hover: rgba(255, 255, 255, 0.4);
+  --dock-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --dock-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --dock-shadow-lg: 0 22px 64px rgba(0, 0, 0, 0.62);
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/base.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Root, workspace grid and panel groups                                     */
+/* ------------------------------------------------------------------------- */
+
+.dock-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dock-bg);
+  color: var(--dock-fg);
+  font-family: var(--dock-font-family);
+  font-size: var(--dock-font-size);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dock-root *,
+.dock-root *::before,
+.dock-root *::after {
+  box-sizing: border-box;
+}
+
+.dock-root [hidden] {
+  display: none !important;
+}
+
+.dock-root :focus-visible {
+  outline: none;
+  box-shadow: var(--dock-focus-ring);
+}
+
+.dock-workspace {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top top"
+    "left layout right"
+    "bottom bottom bottom";
+  overflow: hidden;
+  background: var(--dock-bg);
+}
+
+/* Auto-hide rails are direct grid children. */
+.dock-autohide--top { grid-area: top; }
+.dock-autohide--left { grid-area: left; }
+.dock-autohide--right { grid-area: right; }
+.dock-autohide--bottom { grid-area: bottom; }
+
+.dock-layout {
+  grid-area: layout;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dock-split {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  /* Visible so splitter bridge lines can bleed half a gutter into the
+     perpendicular gutter at T-junctions. Panel content is still clipped by
+     `.dock-group`, and the outer `.dock-layout` clips the layout edges. */
+  overflow: visible;
+}
+
+.dock-split--horizontal {
+  flex-direction: row;
+}
+
+.dock-split--vertical {
+  flex-direction: column;
+}
+
+.dock-node {
+  position: relative;
+  display: flex;
+  flex: 1 1 0px;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+}
+
+.dock-node > .dock-split {
+  flex: 1 1 auto;
+}
+
+.dock-node > .dock-group {
+  flex: 1 1 auto;
+}
+
+.dock-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dock-surface);
+}
+
+.dock-group--tool {
+  background: var(--dock-surface);
+}
+
+.dock-group--document {
+  background: var(--dock-editor);
+}
+
+.dock-group:focus-within {
+  z-index: 1;
+}
+
+.dock-group-body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dock-panel-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dock-panel-content > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.dock-text-content {
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  font-family: var(--dock-font-mono);
+  font-size: 12px;
+}
+
+.dock-fragment-content {
+  display: contents;
+}
+
+/* Empty document workspace ------------------------------------------------- */
+
+.dock-empty-documents {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px;
+  text-align: center;
+  color: var(--dock-empty-fg);
+  user-select: none;
+}
+
+.dock-empty-icon {
+  display: inline-flex;
+  opacity: 0.55;
+  margin-bottom: 2px;
+}
+
+.dock-empty-documents h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--dock-fg-muted);
+}
+
+.dock-empty-documents p {
+  margin: 0;
+  max-width: 380px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.dock-empty-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.dock-empty-hints span {
+  padding: 3px 8px;
+  border: 1px solid var(--dock-border);
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--dock-fg-muted);
+  background: var(--dock-surface-alt);
+}
+
+/* Missing content placeholder ---------------------------------------------- */
+
+.dock-missing-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--dock-fg-muted);
+}
+
+.dock-missing-content h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dock-fg);
+}
+
+.dock-missing-content p {
+  margin: 0;
+  max-width: 330px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Scrollbars --------------------------------------------------------------- */
+
+.dock-root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dock-scrollbar) transparent;
+}
+
+.dock-root *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dock-root *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dock-root *::-webkit-scrollbar-thumb {
+  background-color: var(--dock-scrollbar);
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+.dock-root *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dock-scrollbar-hover);
+}
+
+/* Icon helpers ------------------------------------------------------------- */
+
+.dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+.dock-icon svg {
+  display: block;
+}
+
+.dock-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dock-fg-muted);
+  cursor: default;
+  transition: background-color 120ms var(--dock-anim-ease), color 120ms var(--dock-anim-ease);
+}
+
+.dock-icon-button:hover {
+  background: var(--dock-hover);
+  color: var(--dock-fg);
+}
+
+.dock-icon-button:active {
+  background: var(--dock-hover-strong);
+}
+
+.dock-icon-button:focus-visible {
+  box-shadow: var(--dock-focus-ring);
+}
+
+/* Global pointer states ---------------------------------------------------- */
+
+.dock-dragging,
+.dock-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.dock-dragging iframe {
+  pointer-events: none;
+}
+
+body.dock-resize-x,
+body.dock-resize-x * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+body.dock-resize-y,
+body.dock-resize-y * {
+  cursor: row-resize !important;
+  user-select: none !important;
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/splitters.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Splitters                                                                 */
+/* ------------------------------------------------------------------------- */
+
+.dock-splitter {
+  position: relative;
+  flex: 0 0 var(--dock-splitter-size);
+  width: var(--dock-splitter-size);
+  height: var(--dock-splitter-size);
+  z-index: 6;
+  background: transparent;
+  touch-action: none;
+  outline: none;
+}
+
+.dock-splitter--col {
+  width: var(--dock-splitter-size);
+  height: auto;
+  cursor: col-resize;
+}
+
+.dock-splitter--row {
+  width: auto;
+  height: var(--dock-splitter-size);
+  cursor: row-resize;
+}
+
+.dock-splitter::after {
+  content: "";
+  position: absolute;
+  background: var(--dock-splitter);
+  transition: background-color 120ms var(--dock-anim-ease), width 120ms var(--dock-anim-ease),
+    height 120ms var(--dock-anim-ease);
+}
+
+/* Splitter lines stretch half a gutter past each end so that they meet the
+   perpendicular line of the neighbouring splitter. Without this the 1px line
+   stops at the edge of its own gutter and leaves a small unpainted notch at
+   every T-junction (the "broken corner" seam). The stretch is invisible on
+   free ends because ancestor `.dock-layout` / `.dock-group` clipping trims it. */
+.dock-splitter--col::after {
+  top: calc(-1 * var(--dock-splitter-size) / 2);
+  bottom: calc(-1 * var(--dock-splitter-size) / 2);
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.dock-splitter--row::after {
+  left: calc(-1 * var(--dock-splitter-size) / 2);
+  right: calc(-1 * var(--dock-splitter-size) / 2);
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.dock-splitter:hover::after,
+.dock-splitter.is-active::after,
+.dock-splitter:focus-visible::after {
+  background: var(--dock-splitter-hover);
+}
+
+.dock-splitter--col:hover::after,
+.dock-splitter--col.is-active::after,
+.dock-splitter--col:focus-visible::after {
+  width: 2px;
+}
+
+.dock-splitter--row:hover::after,
+.dock-splitter--row.is-active::after,
+.dock-splitter--row:focus-visible::after {
+  height: 2px;
+}
+
+.dock-splitter:focus-visible {
+  box-shadow: none;
+}
+
+.dock-splitter:focus-visible::after {
+  box-shadow: 0 0 0 1px var(--dock-splitter-hover);
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/tabs.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Tab bars                                                                  */
+/* ------------------------------------------------------------------------- */
+
+.dock-tabbar {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--dock-tabbar-height);
+  align-items: stretch;
+  min-width: 0;
+  height: var(--dock-tabbar-height);
+  background: var(--dock-tabbar-bg);
+  border-bottom: 1px solid var(--dock-border);
+  user-select: none;
+}
+
+.dock-tabbar--document {
+  background: var(--dock-tabbar-bg);
+}
+
+.dock-tab-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+.dock-tab-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.dock-tabs {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  min-width: 100%;
+  height: 100%;
+}
+
+.dock-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 54px;
+  max-width: 230px;
+  height: 100%;
+  padding: 0;
+  padding-inline: 10px 4px;
+  border-top: 2px solid transparent;
+  border-inline-end: 1px solid var(--dock-border-subtle);
+  color: var(--dock-fg-muted);
+  cursor: default;
+  white-space: nowrap;
+  transition: background-color 110ms var(--dock-anim-ease), color 110ms var(--dock-anim-ease);
+}
+
+.dock-tab:hover {
+  background: var(--dock-tab-bg-hover);
+  color: var(--dock-fg);
+}
+
+.dock-tab.is-active {
+  background: var(--dock-tab-active-bg);
+  border-top-color: var(--dock-accent);
+  color: var(--dock-tab-active-fg);
+}
+
+.dock-tab.is-drag-source {
+  opacity: 0.4;
+}
+
+.dock-tab-icon {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.dock-tab.is-active .dock-tab-icon {
+  opacity: 1;
+}
+
+.dock-tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 12.5px;
+}
+
+.dock-tab--document .dock-tab-title {
+  font-size: 12.5px;
+}
+
+.dock-tab-dirty {
+  display: block;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dock-fg-muted);
+}
+
+.dock-tab.is-active .dock-tab-dirty {
+  background: var(--dock-accent);
+}
+
+.dock-tab:hover .dock-tab-dirty {
+  display: none;
+}
+
+.dock-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--dock-fg-muted);
+  opacity: 0;
+  cursor: default;
+  transition: opacity 100ms var(--dock-anim-ease), background-color 100ms var(--dock-anim-ease);
+}
+
+.dock-tab:hover .dock-tab-close,
+.dock-tab.is-active .dock-tab-close,
+.dock-tab-close:focus-visible {
+  opacity: 1;
+}
+
+.dock-tab-close:hover {
+  background: var(--dock-hover-strong);
+  color: var(--dock-fg);
+}
+
+.dock-tab-close:active {
+  background: var(--dock-danger-soft);
+  color: var(--dock-danger);
+}
+
+.dock-tabbar-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 1px;
+  padding: 0 3px;
+  border-inline-start: 1px solid var(--dock-border-subtle);
+  background: var(--dock-tabbar-bg);
+}
+
+.dock-tab-action {
+  width: 22px;
+  height: 22px;
+  color: var(--dock-fg-muted);
+}
+
+.dock-tabbar:not(:hover) .dock-tab-overflow {
+  opacity: 0.6;
+}
+
+/* Overflow scroll buttons -------------------------------------------------- */
+
+.dock-tab-scroll-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  padding: 0;
+  border: 0;
+  background: var(--dock-tabbar-bg);
+  color: var(--dock-fg-muted);
+  cursor: default;
+  box-shadow: 0 0 0 1px var(--dock-border-subtle);
+}
+
+.dock-tab-scroll-button:hover {
+  background: var(--dock-hover);
+  color: var(--dock-fg);
+}
+
+.dock-tabbar.has-overflow .dock-tab-scroll-button:not([hidden]) {
+  display: inline-flex;
+}
+
+/* Tool tabs are slightly denser than document tabs. */
+.dock-group--tool .dock-tabbar {
+  background: var(--dock-tabbar-bg);
+}
+
+.dock-group--tool .dock-tab {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  max-width: 190px;
+}
+
+.dock-group--document .dock-tabbar {
+  padding-inline-end: 2px;
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/guides.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Docking guides                                                            */
+/* ------------------------------------------------------------------------- */
+
+.dock-guide-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dock-guide-group {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+.dock-guide-zone {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--dock-guide);
+  background: transparent;
+  opacity: 0.5;
+  transition: background-color 90ms var(--dock-anim-ease), border-color 90ms var(--dock-anim-ease),
+    opacity 90ms var(--dock-anim-ease);
+}
+
+.dock-guide-zone--center {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--dock-guide) 45%, transparent);
+}
+
+.dock-guide-zone.is-selected {
+  background: var(--dock-guide-fill);
+  border-color: var(--dock-guide-border);
+  border-style: solid;
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dock-guide) 25%, transparent);
+}
+
+.dock-guide-zone.is-selected .dock-icon {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+
+/* Outer container targets -------------------------------------------------- */
+
+.dock-guide-edges {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 120ms var(--dock-anim-ease);
+}
+
+.dock-guide-edges.is-dimmed {
+  opacity: 0.35;
+}
+
+.dock-guide-edge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px;
+  color: var(--dock-guide);
+  background: var(--dock-guide-edge-fill);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  transition: background-color 90ms var(--dock-anim-ease), border-color 90ms var(--dock-anim-ease),
+    opacity 90ms var(--dock-anim-ease);
+}
+
+.dock-guide-edge--top,
+.dock-guide-edge--bottom {
+  min-height: 26px;
+}
+
+.dock-guide-edge--left,
+.dock-guide-edge--right {
+  min-width: 26px;
+  flex-direction: column;
+  writing-mode: vertical-rl;
+}
+
+.dock-guide-edge--left {
+  transform: rotate(180deg);
+}
+
+.dock-guide-edge.is-selected {
+  background: var(--dock-guide-fill);
+  border-color: var(--dock-guide-border);
+  opacity: 1;
+}
+
+.dock-guide-edges.is-active .dock-guide-edge:not(.is-selected) {
+  opacity: 0.5;
+}
+
+/* Tab insertion caret ------------------------------------------------------ */
+
+.dock-guide-tabinsert {
+  position: absolute;
+  z-index: 3;
+  width: 2px;
+  min-height: 22px;
+  border-radius: 1px;
+  background: var(--dock-guide);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dock-guide) 30%, transparent),
+    0 0 8px color-mix(in srgb, var(--dock-guide) 45%, transparent);
+  pointer-events: none;
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/autohide.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Auto-hide rails                                                           */
+/* ------------------------------------------------------------------------- */
+
+.dock-autohide {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  background: var(--dock-autohide-bg);
+  color: var(--dock-autohide-fg);
+  user-select: none;
+}
+
+.dock-autohide--top,
+.dock-autohide--bottom {
+  flex-direction: row;
+  width: 100%;
+  height: var(--dock-rail-size);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.dock-autohide--bottom {
+  border-top: 1px solid var(--dock-border);
+}
+
+.dock-autohide--top {
+  border-bottom: 1px solid var(--dock-border);
+}
+
+.dock-autohide--left,
+.dock-autohide--right {
+  flex-direction: column;
+  width: var(--dock-rail-size);
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.dock-autohide--left {
+  border-inline-end: 1px solid var(--dock-border);
+  align-items: flex-end;
+}
+
+.dock-autohide--right {
+  border-inline-start: 1px solid var(--dock-border);
+  align-items: flex-start;
+}
+
+.dock-autohide::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.dock-autohide-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dock-autohide-fg);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: default;
+  white-space: nowrap;
+  transition: background-color 110ms var(--dock-anim-ease), color 110ms var(--dock-anim-ease);
+}
+
+.dock-autohide-tab:hover {
+  background: var(--dock-hover);
+  color: var(--dock-fg);
+}
+
+.dock-autohide-tab.is-active {
+  background: var(--dock-selected);
+  color: var(--dock-fg);
+  box-shadow: inset 2px 0 0 var(--dock-accent);
+}
+
+.dock-autohide--top .dock-autohide-tab.is-active,
+.dock-autohide--bottom .dock-autohide-tab.is-active {
+  box-shadow: inset 0 2px 0 var(--dock-accent);
+}
+
+.dock-autohide-tab:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--dock-accent);
+}
+
+.dock-autohide-icon {
+  opacity: 0.85;
+}
+
+.dock-autohide-label {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.dock-autohide.is-vertical .dock-autohide-tab {
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 9px 2px;
+}
+
+.dock-autohide--left .dock-autohide-label,
+.dock-autohide--right .dock-autohide-label {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.02em;
+  max-width: none;
+  max-height: 150px;
+}
+
+.dock-autohide--left .dock-autohide-label {
+  transform: rotate(180deg);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Flyouts                                                                   */
+/* ------------------------------------------------------------------------- */
+
+.dock-flyout-host {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.dock-flyout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dock-surface);
+  border: 1px solid var(--dock-border-strong);
+  box-shadow: var(--dock-shadow-lg);
+  pointer-events: auto;
+  opacity: 0;
+  transition: transform var(--dock-anim-duration) var(--dock-anim-ease),
+    opacity var(--dock-anim-duration) var(--dock-anim-ease);
+  will-change: transform, opacity;
+}
+
+.dock-flyout.is-open {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.dock-flyout--left {
+  top: 0;
+  bottom: 0;
+  left: var(--dock-rail-size);
+  width: var(--dock-flyout-width);
+  transform: translateX(-12px);
+  border-left: 0;
+}
+
+.dock-flyout--right {
+  top: 0;
+  bottom: 0;
+  right: var(--dock-rail-size);
+  width: var(--dock-flyout-width);
+  transform: translateX(12px);
+  border-right: 0;
+}
+
+.dock-flyout--top {
+  top: var(--dock-rail-size);
+  left: 0;
+  right: 0;
+  height: var(--dock-flyout-height);
+  transform: translateY(-12px);
+  border-top: 0;
+}
+
+.dock-flyout--bottom {
+  bottom: var(--dock-rail-size);
+  left: 0;
+  right: 0;
+  height: var(--dock-flyout-height);
+  transform: translateY(12px);
+  border-bottom: 0;
+}
+
+.dock-flyout-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 var(--dock-tabbar-height);
+  height: var(--dock-tabbar-height);
+  padding: 0;
+  padding-inline: 10px 4px;
+  border-bottom: 1px solid var(--dock-border);
+  background: var(--dock-surface-alt);
+  user-select: none;
+}
+
+.dock-flyout-icon {
+  color: var(--dock-accent);
+}
+
+.dock-flyout-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dock-fg);
+}
+
+.dock-flyout-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 1px;
+}
+
+.dock-flyout-action {
+  width: 22px;
+  height: 22px;
+}
+
+.dock-flyout-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dock-surface);
+}
+
+.dock-flyout-body > .dock-panel-content {
+  flex: 1 1 auto;
+}
+
+/* ------------------------------------------------------------------------- */
+/* RTL                                                                       */
+/* ------------------------------------------------------------------------- */
+
+/* The workspace grid mirrors in RTL, so the logical left rail is drawn on the
+   right and its flyout must open towards the workspace (to the left). */
+.dock-root[dir="rtl"] .dock-flyout--left {
+  left: auto;
+  right: var(--dock-rail-size);
+  transform: translateX(12px);
+  border-left: 1px solid var(--dock-border-strong);
+  border-right: 0;
+}
+
+.dock-root[dir="rtl"] .dock-flyout--left.is-open {
+  transform: translateX(0);
+}
+
+.dock-root[dir="rtl"] .dock-flyout--right {
+  right: auto;
+  left: var(--dock-rail-size);
+  transform: translateX(-12px);
+  border-right: 1px solid var(--dock-border-strong);
+  border-left: 0;
+}
+
+.dock-root[dir="rtl"] .dock-flyout--right.is-open {
+  transform: translateX(0);
+}
+
+.dock-root[dir="rtl"] .dock-autohide--left .dock-autohide-tab.is-active,
+.dock-root[dir="rtl"] .dock-autohide--right .dock-autohide-tab.is-active {
+  box-shadow: inset -2px 0 0 var(--dock-accent);
+}
+
+.dock-root[dir="rtl"] .dock-autohide--left .dock-autohide-label {
+  transform: none;
+}
+
+.dock-root[dir="rtl"] .dock-autohide--right .dock-autohide-label {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-flyout {
+    transition: none;
+  }
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/floating.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Floating windows                                                          */
+/* ------------------------------------------------------------------------- */
+
+.dock-float-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.dock-float {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dock-surface);
+  border: 1px solid var(--dock-border-strong);
+  border-radius: var(--dock-radius-lg);
+  box-shadow: var(--dock-shadow-md);
+  pointer-events: auto;
+  transition: box-shadow 140ms var(--dock-anim-ease), border-color 140ms var(--dock-anim-ease);
+}
+
+.dock-float.is-active {
+  border-color: color-mix(in srgb, var(--dock-accent) 55%, var(--dock-border-strong));
+  box-shadow: var(--dock-shadow-lg);
+}
+
+.dock-float.is-moving,
+.dock-float.is-resizing {
+  transition: none;
+  user-select: none;
+}
+
+.dock-float.is-docking {
+  border-color: var(--dock-accent);
+  box-shadow: 0 0 0 2px var(--dock-accent-soft), var(--dock-shadow-lg);
+}
+
+.dock-float-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 var(--dock-float-titlebar-height);
+  height: var(--dock-float-titlebar-height);
+  padding: 0;
+  padding-inline: 10px 4px;
+  background: var(--dock-titlebar-bg);
+  border-bottom: 1px solid var(--dock-border);
+  color: var(--dock-fg);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.dock-float-icon {
+  color: var(--dock-accent);
+}
+
+.dock-float-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dock-float-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 1px;
+  opacity: 0.72;
+  transition: opacity 120ms var(--dock-anim-ease);
+}
+
+.dock-float:hover .dock-float-actions,
+.dock-float.is-active .dock-float-actions,
+.dock-float-actions:focus-within {
+  opacity: 1;
+}
+
+.dock-float-action {
+  width: 22px;
+  height: 22px;
+}
+
+.dock-float-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--dock-surface);
+}
+
+.dock-float-body > .dock-panel-content {
+  flex: 1 1 auto;
+}
+
+/* Minimized / maximized ---------------------------------------------------- */
+
+.dock-float.is-minimized {
+  height: var(--dock-float-titlebar-height) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden;
+}
+
+.dock-float.is-minimized .dock-float-body,
+.dock-float.is-minimized .dock-float-resize-handle {
+  display: none !important;
+}
+
+.dock-float.is-minimized .dock-float-titlebar {
+  border-bottom: 0;
+}
+
+.dock-float.is-maximized {
+  border-radius: 0;
+}
+
+/* Resize handles ----------------------------------------------------------- */
+
+.dock-float-resize-handle {
+  position: absolute;
+  z-index: 3;
+  touch-action: none;
+}
+
+.dock-float-resize-handle--n {
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.dock-float-resize-handle--s {
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.dock-float-resize-handle--e {
+  top: 8px;
+  right: 0;
+  bottom: 8px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.dock-float-resize-handle--w {
+  top: 8px;
+  left: 0;
+  bottom: 8px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.dock-float-resize-handle--ne {
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.dock-float-resize-handle--nw {
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.dock-float-resize-handle--se {
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.dock-float-resize-handle--sw {
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.dock-float.is-minimized .dock-float-titlebar,
+.dock-float.is-minimized .dock-float-resize-handle {
+  cursor: default;
+}
+
+.dock-float.is-minimized .dock-float-titlebar {
+  cursor: move;
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/menu.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Context menu                                                              */
+/* ------------------------------------------------------------------------- */
+
+.dock-menu-host {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.dock-menu {
+  position: fixed;
+  z-index: 210;
+  min-width: 210px;
+  max-width: 320px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--dock-menu-border);
+  border-radius: 5px;
+  background: var(--dock-menu-bg);
+  box-shadow: var(--dock-shadow-md);
+  color: var(--dock-fg);
+  pointer-events: auto;
+  outline: none;
+  animation: dock-menu-in 90ms var(--dock-anim-ease);
+}
+
+@keyframes dock-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dock-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 26px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: start;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.dock-menu-item:hover,
+.dock-menu-item:focus-visible {
+  background: var(--dock-selected);
+  outline: none;
+}
+
+.dock-menu-item.is-danger {
+  color: var(--dock-danger);
+}
+
+.dock-menu-item.is-disabled,
+.dock-menu-item:disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.dock-menu-icon {
+  width: 14px;
+  color: var(--dock-fg-muted);
+}
+
+.dock-menu-item:hover .dock-menu-icon {
+  color: inherit;
+}
+
+.dock-menu-label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dock-menu-shortcut {
+  flex: 0 0 auto;
+  margin-inline-start: 18px;
+  color: var(--dock-fg-subtle);
+  font-size: 10.5px;
+  font-family: var(--dock-font-family);
+}
+
+.dock-menu-check {
+  flex: 0 0 auto;
+  margin-inline-start: 4px;
+  color: var(--dock-accent);
+}
+
+.dock-menu-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--dock-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-menu {
+    animation: none;
+  }
+}
+
+
+/* ========================================================================== */
+/* Original: Dock/styles/dragdrop.css */
+/* ========================================================================== */
+
+/* ------------------------------------------------------------------------- */
+/* Drag ghost                                                                */
+/* ------------------------------------------------------------------------- */
+
+.dock-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 240px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  background: var(--dock-drag-ghost-bg);
+  color: var(--dock-drag-ghost-fg);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  font-family: var(--dock-font-family);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0.96;
+}
+
+.dock-drag-ghost-icon {
+  color: var(--dock-accent);
+}
+
+.dock-drag-ghost-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dock-drag-ghost.is-floating {
+  border-color: var(--dock-accent);
+  box-shadow: 0 0 0 1px var(--dock-accent), 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.dock-drag-ghost.is-invalid {
+  opacity: 0.7;
+  border-color: var(--dock-danger);
+  color: #ffd2cc;
+}
+
+.dock-drag-ghost.is-invalid .dock-drag-ghost-icon {
+  color: var(--dock-danger);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* DevinuxDockManager wrapper                                                 */
+/* -------------------------------------------------------------------------- */
+
+.devinux-dockmanager {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 16rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-white);
+}
+
+.devinux-dockmanager > .dock-root {
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: inherit;
+}
+
+/* Fill the panel body with the hosted devinuxPage. */
+.dock-panel-content .devinux-page {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.dock-panel-content .devinux-page,
+.dock-panel-content .devinux-page__body {
+  min-width: 0;
+  min-height: 0;
+}

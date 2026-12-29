@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Introducing Devinux Toolkits: typed UI components, shared design tokens and RTL support">
+  <title>Introducing Devinux Toolkits</title>
+  <link rel="stylesheet" href="src/styles/faw/css/all.min.css">
+  <link rel="stylesheet" href="src/styles/default.css">
+  <link rel="stylesheet" href="src/styles/site.css">
+  <link rel="stylesheet" href="src/styles/intro.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">D</span>
+        Devinux
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#components">Components</a>
+        <a href="demo.html">Demos</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="docs.html">Docs</a>
+        <a href="intro.html" class="active">Introducing Toolkits</a>
+        <a href="start.html">Get started</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-labelledby="themeText" aria-pressed="false" title="Toggle color theme">
+        <i class="fa fa-moon" id="themeIcon" aria-hidden="true"></i>
+        <span id="themeText">Dark</span>
+      </button>
+
+      <div class="accent-switcher" id="accentSwitcher">
+        <button class="accent-toggle" id="accentToggle" type="button" title="Accent theme" aria-haspopup="true" aria-expanded="false">
+          <i class="fa fa-droplet" aria-hidden="true"></i>
+        </button>
+        <div class="accent-menu" role="menu">
+          <button class="accent-option is-active" type="button" role="menuitem" data-accent="blue"><span class="accent-swatch" data-accent="blue"></span><span>Blue</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="emerald"><span class="accent-swatch" data-accent="emerald"></span><span>Emerald</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="violet"><span class="accent-swatch" data-accent="violet"></span><span>Violet</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="rose"><span class="accent-swatch" data-accent="rose"></span><span>Rose</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="amber"><span class="accent-swatch" data-accent="amber"></span><span>Amber</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="sky"><span class="accent-swatch" data-accent="sky"></span><span>Sky</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <label class="accent-custom"><input type="color" id="accentCustom" value="#0d6efd"><span>Custom</span></label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="intro-hero">
+      <div class="container">
+        <div class="intro-hero-top">
+  <span class="eyebrow" data-i18n="hero.eyebrow">A guided tour · v1.20.0 · 22 components</span>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button class="lang-btn is-active" type="button" data-lang="en">EN</button>
+            <button class="lang-btn" type="button" data-lang="fa">فا</button>
+          </div>
+        </div>
+        <h1 data-i18n="hero.title">Meet Devinux Toolkits</h1>
+        <p class="intro-lead" data-i18n="hero.lead">Devinux Toolkits brings typed, RTL-aware components that render plain DOM. It gives teams a consistent foundation for dashboards and web applications with shared design tokens, accessible states and Persian-aware inputs.</p>
+
+        <div class="intro-stats">
+          <div class="intro-stat"><strong>22</strong><span data-i18n="stats.components">Components</span></div>
+          <div class="intro-stat"><strong>0</strong><span data-i18n="stats.deps">Runtime dependencies</span></div>
+          <div class="intro-stat"><strong>2</strong><span data-i18n="stats.themes">Light &amp; dark themes</span></div>
+          <div class="intro-stat"><strong>100%</strong><span data-i18n="stats.rtl">RTL native</span></div>
+        </div>
+
+        <div class="intro-actions">
+          <a class="devinux-button devinux-button--primary devinux-button--md" href="demo.html">
+            <span class="devinux-button__label" data-i18n="hero.cta1">See them live</span>
+            <i class="fa fa-arrow-right devinux-button__icon devinux-button__icon--end" aria-hidden="true"></i>
+          </a>
+          <a class="devinux-button devinux-button--outline devinux-button--md" href="start.html">
+            <i class="fa fa-download devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+            <span class="devinux-button__label" data-i18n="hero.cta2">Download the kit</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature tabs -->
+    <section class="intro-main">
+      <div class="container">
+        <div class="intro-section-head">
+          <h2 data-i18n="tabs.heading">The advantages, one tab at a time</h2>
+          <p data-i18n="tabs.sub">Pick a topic - every tab lists concrete reasons, not marketing lines.</p>
+        </div>
+
+        <div class="intro-tabs" role="tablist" aria-label="Advantage tabs">
+          <button class="intro-tab is-active" type="button" role="tab" aria-selected="true" data-intro-tab="essentials">
+            <i class="fa fa-cube" aria-hidden="true"></i><span data-i18n="tab.essentials">Essentials</span>
+          </button>
+          <button class="intro-tab" type="button" role="tab" aria-selected="false" data-intro-tab="rtl">
+            <i class="fa fa-language" aria-hidden="true"></i><span data-i18n="tab.rtl">RTL &amp; Persian</span>
+          </button>
+          <button class="intro-tab" type="button" role="tab" aria-selected="false" data-intro-tab="developer">
+            <i class="fa fa-code" aria-hidden="true"></i><span data-i18n="tab.developer">Developer experience</span>
+          </button>
+          <button class="intro-tab" type="button" role="tab" aria-selected="false" data-intro-tab="design">
+            <i class="fa fa-palette" aria-hidden="true"></i><span data-i18n="tab.design">Design system</span>
+          </button>
+          <button class="intro-tab" type="button" role="tab" aria-selected="false" data-intro-tab="showcase">
+            <i class="fa fa-star" aria-hidden="true"></i><span data-i18n="tab.showcase">Highlights</span>
+          </button>
+        </div>
+
+        <div class="intro-panels">
+          <div class="intro-panel is-active" data-intro-panel="essentials">
+            <div class="intro-grid" id="grid-essentials"></div>
+          </div>
+          <div class="intro-panel" data-intro-panel="rtl">
+            <div class="intro-grid" id="grid-rtl"></div>
+          </div>
+          <div class="intro-panel" data-intro-panel="developer">
+            <div class="intro-grid" id="grid-developer"></div>
+          </div>
+          <div class="intro-panel" data-intro-panel="design">
+            <div class="intro-grid" id="grid-design"></div>
+          </div>
+          <div class="intro-panel" data-intro-panel="showcase">
+            <div class="intro-grid" id="grid-showcase"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Component map -->
+    <section class="intro-map">
+      <div class="container">
+        <div class="intro-section-head">
+          <h2 data-i18n="map.heading">Every component at a glance</h2>
+          <p data-i18n="map.sub">Each one is a single ES module with a matching declaration file.</p>
+        </div>
+        <div class="intro-map-grid" id="componentMap"></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="intro-cta">
+      <div class="container intro-cta-inner">
+        <div>
+          <h2 data-i18n="cta.title">Ready to try it?</h2>
+          <p data-i18n="cta.sub">Download the bundle, import a component and render it - that is the whole setup.</p>
+        </div>
+        <div class="intro-actions">
+          <a class="devinux-button devinux-button--primary devinux-button--md" href="start.html">
+            <i class="fa fa-download devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+            <span class="devinux-button__label" data-i18n="cta.download">Get started</span>
+          </a>
+          <a class="devinux-button devinux-button--ghost devinux-button--md" href="docs.html">
+            <span class="devinux-button__label" data-i18n="cta.docs">Read the docs</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+        <span>© 2026 Devinux Toolkits</span>
+      <ul class="footer-links">
+        <li><a href="demo.html">Demos</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="intro.html">Introducing Toolkits</a></li>
+        <li><a href="start.html">Get started</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    root.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
+
+    function syncThemeButton() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeIcon.className = dark ? 'fa fa-sun' : 'fa fa-moon';
+      themeText.textContent = dark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncThemeButton();
+    });
+
+    syncThemeButton();
+
+    // Accent theme switcher
+    const accentSwitcher = document.getElementById('accentSwitcher');
+    const accentToggle = document.getElementById('accentToggle');
+    const accentOptions = accentSwitcher.querySelectorAll('.accent-option');
+    const accentCustom = document.getElementById('accentCustom');
+
+    function hexToRgb(hex) {
+      const value = hex.replace('#', '');
+      const full = value.length === 3 ? value.split('').map(ch => ch + ch).join('') : value;
+      const num = parseInt(full, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function applyAccent(name, hex) {
+      if (name === 'custom' && hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--color-primary', hex);
+        rootStyle.setProperty('--primary', hex);
+        rootStyle.setProperty('--accent-fg', hex);
+        rootStyle.setProperty('--color-primary-text', hex);
+        rootStyle.setProperty('--primary-soft', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.12)');
+        document.documentElement.removeAttribute('data-accent');
+        localStorage.setItem('accent', 'custom');
+        localStorage.setItem('accent-custom', hex);
+      } else {
+        document.documentElement.style.removeProperty('--color-primary');
+        document.documentElement.style.removeProperty('--primary');
+        document.documentElement.style.removeProperty('--accent-fg');
+        document.documentElement.style.removeProperty('--color-primary-text');
+        document.documentElement.style.removeProperty('--primary-soft');
+        document.documentElement.setAttribute('data-accent', name);
+        localStorage.setItem('accent', name);
+        localStorage.removeItem('accent-custom');
+      }
+      accentOptions.forEach(option => option.classList.toggle('is-active', option.dataset.accent === name));
+      accentCustom.value = name === 'custom' ? hex : (accentCustom.value);
+    }
+
+    function initAccent() {
+      const saved = localStorage.getItem('accent') || 'blue';
+      const custom = localStorage.getItem('accent-custom');
+      if (saved === 'custom' && custom) {
+        applyAccent('custom', custom);
+      } else {
+        applyAccent(saved);
+      }
+    }
+
+    accentToggle.addEventListener('click', () => {
+      const open = accentSwitcher.classList.toggle('is-open');
+      accentToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', event => {
+      if (!accentSwitcher.contains(event.target)) {
+        accentSwitcher.classList.remove('is-open');
+        accentToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    accentOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        applyAccent(option.dataset.accent);
+        accentSwitcher.classList.remove('is-open');
+      });
+    });
+
+    accentCustom.addEventListener('input', () => applyAccent('custom', accentCustom.value));
+
+    initAccent();
+  </script>
+
+  <script type="module">
+    // ---------------------------------------------------------------------------
+    // Bilingual content (EN + FA). Every feature card and label lives here so
+    // the language switch can rebuild the page without duplicating markup.
+    // ---------------------------------------------------------------------------
+
+    const I18N = {
+      en: {
+    'hero.eyebrow': 'A guided tour · v1.20.0 · 22 components',
+        'hero.title': 'Meet Devinux Toolkits',
+        'hero.lead': 'Devinux Toolkits brings typed, RTL-aware components that render plain DOM. It gives teams a consistent foundation for dashboards and web applications with shared design tokens, accessible states and Persian-aware inputs.',
+        'stats.components': 'Components',
+        'stats.deps': 'Runtime dependencies',
+        'stats.themes': 'Light & dark themes',
+        'stats.rtl': 'RTL native',
+        'hero.cta1': 'See them live',
+        'hero.cta2': 'Download the kit',
+        'tabs.heading': 'The advantages, one tab at a time',
+        'tabs.sub': 'Pick a topic - every tab lists concrete reasons, not marketing lines.',
+        'tab.essentials': 'Essentials',
+        'tab.rtl': 'RTL & Persian',
+        'tab.developer': 'Developer experience',
+        'tab.design': 'Design system',
+        'tab.showcase': 'Highlights',
+        'map.heading': 'Every component at a glance',
+        'map.sub': 'Each one is a single ES module with a matching declaration file.',
+        'cta.title': 'Ready to try it?',
+        'cta.sub': 'Download the bundle, import a component and render it - that is the whole setup.',
+        'cta.download': 'Get started',
+        'cta.docs': 'Read the docs'
+      },
+      fa: {
+        'hero.eyebrow': 'معرفی Devinux Toolkits · نسخه ۱.۱۹.۰ · ۲۲ کامپوننت',
+        'hero.title': 'آشنایی با Devinux Toolkits',
+        'hero.lead': 'هجده کامپوننت تایپشده و راستبهچپ که DOM خالی رندر میکنند. بدون فریمورک، بدون DOM مجازی و بدون هیچ وابستگی زمان اجرا - فقط کلاسهای TypeScript، توکنهای طراحی مشترک و ورودیهای فارسیِ آماده به کار.',
+        'stats.components': 'کامپوننت',
+        'stats.deps': 'وابستگی زمان اجرا',
+        'stats.themes': 'تم روشن و تاریک',
+        'stats.rtl': 'بومی RTL',
+        'hero.cta1': 'دیدن دموها',
+        'hero.cta2': 'دانلود کیت',
+        'tabs.heading': 'مزیتها، هر بار یک تب',
+        'tabs.sub': 'یک موضوع انتخاب کنید - هر تب دلایل مشخص فنی را فهرست میکند، نه شعار تبلیغاتی.',
+        'tab.essentials': 'اصول اولیه',
+        'tab.rtl': 'RTL و فارسی',
+        'tab.developer': 'تجربه توسعهدهنده',
+        'tab.design': 'سیستم طراحی',
+        'tab.showcase': 'برجستهها',
+        'map.heading': 'مرور همه کامپوننتها',
+        'map.sub': 'هر کامپوننت یک ماژول ES مستقل همراه با فایل declaration است.',
+        'cta.title': 'آماده امتحان کردن هستید؟',
+        'cta.sub': 'بسته را دانلود کنید، یک کامپوننت import کنید و رندرش کنید - کل راهاندازی همین است.',
+        'cta.download': 'شروع کنید',
+        'cta.docs': 'مستندات'
+      }
+    };
+
+    const GROUPS = {
+      essentials: [
+        {
+          en: { icon: 'cube', title: 'Plain DOM output', body: 'Every component renders real elements with the shared d() helper. You keep full control of the markup - inspect it, style it, move it.' },
+          fa: { icon: 'cube', title: 'خروجی DOM خالص', body: 'هر کامپوننت عناصر واقعی را با هلپر مشترک d() رندر میکند. کنترل کامل نشانهگذاری دست شماست - بازرسی کنید، استایل بدهید، جابهجا کنید.' }
+        },
+        {
+          en: { icon: 'feather', title: 'Zero runtime dependencies', body: 'The whole kit is compiled TypeScript plus one stylesheet. No jQuery, no React runtime, no polyfills to ship.' },
+          fa: { icon: 'feather', title: 'صفر وابستگی زمان اجرا', body: 'کل کیت، TypeScript کامپایلشده به همراه یک استایلشیت است. نه jQuery، نه React runtime، نه پلیفیل.' }
+        },
+        {
+          en: { icon: 'bolt', title: 'Lightweight modules', body: 'Import one control or the complete toolkit. Tree-shakeable ES modules keep your bundle proportional to what you actually use.' },
+          fa: { icon: 'bolt', title: 'ماژولهای سبک', body: 'یک کنترل را import کنید یا هر هجده تا. ماژولهای ES قابل tree-shake باندل شما را متناسب با استفاده واقعی نگه میدارند.' }
+        },
+        {
+          en: { icon: 'keyboard', title: 'Keyboard & ARIA ready', body: 'Focus management, arrow navigation, aria-expanded, roles and labels ship in every interactive component by default.' },
+          fa: { icon: 'keyboard', title: 'پشتیبانی از کیبورد و ARIA', body: 'مدیریت فوکوس، ناوبری جهتدار، aria-expanded، نقشها و لیبلها بهصورت پیشفرض در همه کامپوننتهای تعاملی وجود دارد.' }
+        },
+        {
+          en: { icon: 'moon', title: 'Light & dark themes', body: 'A single data-theme attribute flips every component, including the DatePicker, GridView and DockManager, between light and dark.' },
+          fa: { icon: 'moon', title: 'تم روشن و تاریک', body: 'تنها یک ویژگی data-theme همه کامپوننتها - از DatePicker و GridView تا DockManager - را بین تم روشن و تاریک جابهجا میکند.' }
+        },
+        {
+          en: { icon: 'code-branch', title: 'Framework-free, framework-friendly', body: 'Use it in plain JS, TypeScript, React, Angular or Vue - the guides on the download page cover all of them.' },
+          fa: { icon: 'code-branch', title: 'مستقل اما سازگار با هر فریمورک', body: 'در JS خالص، TypeScript، React، Angular یا Vue استفاده کنید - راهنماهای صفحه دانلود همه این موارد را پوشش میدهند.' }
+        }
+      ],
+      rtl: [
+        {
+          en: { icon: 'language', title: 'RTL is native, not patched', body: 'Direction is a first-class option on every component: layout, icons, dropdowns and keyboard flows all respect dir="rtl".' },
+          fa: { icon: 'language', title: 'RTL بومی است، نه وصله', body: 'جهتدهی یک گزینه درجهیک در همه کامپوننتهاست: چیدمان، آیکونها، منوهای بازشو و جریان کیبورد همه dir="rtl" را رعایت میکنند.' }
+        },
+        {
+          en: { icon: 'calendar-days', title: 'Full Persian calendar', body: 'The DatePicker defaults to the Solar Hijri calendar with exact leap-year rules, Persian month names and Saturday-first weeks.' },
+          fa: { icon: 'calendar-days', title: 'تقویم کامل شمسی', body: 'DatePicker بهطور پیشفرض تقویم هجری شمسی را با قواعد دقیق سال کبیسه، نام ماههای فارسی و هفته شنبهمحور به کار میبرد.' }
+        },
+        {
+          en: { icon: 'hashtag', title: 'Persian digits built in', body: 'Numbers inside the DatePicker can render as ۱۴۰۳/۰۲/۱۵ while values stay as clean Date objects for your code.' },
+          fa: { icon: 'hashtag', title: 'اعداد فارسی داخلی', body: 'اعداد داخل DatePicker میتوانند بهشکل ۱۴۰۳/۰۲/۱۵ نمایش داده شوند در حالی که مقدار، شیء Date تمیز برای کد شما باقی میماند.' }
+        },
+        {
+          en: { icon: 'font', title: 'IRANSans bundled', body: 'The IRANSans webfont ships with the stylesheet, so Persian text renders consistently without hunting for font files.' },
+          fa: { icon: 'font', title: 'IRANSans همراه کیت', body: 'وبفونت IRANSans همراه استایلشیت ارائه میشود تا متن فارسی بدون جستجوی فایل فونت، یکدست نمایش داده شود.' }
+        },
+        {
+          en: { icon: 'right-left', title: 'Runtime direction switch', body: 'Switch an entire application between RTL and LTR at runtime - the DockManager, menus and grids follow instantly.' },
+          fa: { icon: 'right-left', title: 'تغییر جهت در زمان اجرا', body: 'کل برنامه را در زمان اجرا بین RTL و LTR جابهجا کنید - DockManager، منوها و گریدها بیدرنگ همراهی میکنند.' }
+        },
+        {
+          en: { icon: 'range', title: 'Range & time, Persian style', body: 'Range selection, min/max limits and the optional time picker all work with Jalali dates and Persian digit formatting.' },
+          fa: { icon: 'range', title: 'بازه و زمان به سبک فارسی', body: 'انتخاب بازه، محدوده min/max و انتخابگر زمان اختیاری همه با تاریخهای جلالی و قالب اعداد فارسی کار میکنند.' }
+        }
+      ],
+      developer: [
+        {
+          en: { icon: 'shield-halved', title: 'Fully typed API', body: 'Every component ships with .d.ts declarations. Option classes carry defaults, so a partial object is enough to configure one.' },
+          fa: { icon: 'shield-halved', title: 'API کاملاً تایپشده', body: 'هر کامپوننت با فایل .d.ts عرضه میشود. کلاسهای Option مقدار پیشفرض دارند، پس یک آبجکت ناقص برای پیکربندی کافی است.' }
+        },
+        {
+          en: { icon: 'diagram-project', title: 'Predictable class structure', body: 'Options, setters/getters, public methods, render(), sample() and private helpers always live in the same order in every file.' },
+          fa: { icon: 'diagram-project', title: 'ساختار کلاس قابل پیشبینی', body: 'Options، ستترها و گترها، متدهای عمومی، render()، sample() و هلپرهای private همیشه در همه فایلها با همان ترتیب قرار دارند.' }
+        },
+        {
+          en: { icon: 'plug', title: 'Events without ceremony', body: 'Callbacks in options, a light trigger() API or subclass overrides - pick the pattern that fits. The afterValueChange() hook on DatePicker is one example.' },
+          fa: { icon: 'plug', title: 'رویداد بدون تشریفات', body: 'کالبرک در Options، API سبک trigger() یا override در زیرکلاس - الگوی مناسب خود را انتخاب کنید. هوک afterValueChange() در DatePicker یک نمونه است.' }
+        },
+        {
+          en: { icon: 'book', title: 'Docs that match the code', body: 'The reference site documents options, methods and events per component, with live previews rendered by the same compiled modules.' },
+          fa: { icon: 'book', title: 'مستندات همگام با کد', body: 'سایت مرجع، گزینهها، متدها و رویدادهای هر کامپوننت را مستند میکند و پیشنمایشهای زنده با همان ماژولهای کامپایلشده رندر میشوند.' }
+        },
+        {
+          en: { icon: 'wrench', title: 'Simple build', body: 'One tsc pass, one sass pass, one pack script. No bundler configuration required to consume the library.' },
+          fa: { icon: 'wrench', title: 'بیلد ساده', body: 'یک پاس tsc، یک پاس sass و یک اسکریپت pack. برای استفاده از کتابخانه هیچ پیکربندی باندلری لازم نیست.' }
+        },
+        {
+          en: { icon: 'github', title: 'Readable source', body: 'Each component is one small file of plain DOM code. When something surprises you, the answer is one click away in src/controls.' },
+          fa: { icon: 'github', title: 'سورس خوانا', body: 'هر کامپوننت یک فایل کوچک از کد DOM خالص است. اگر رفتاری غافلگیرکننده بود، پاسخ یک کلیک در src/controls فاصله دارد.' }
+        }
+      ],
+      design: [
+        {
+          en: { icon: 'palette', title: 'Shared design tokens', body: 'Colors, radii, shadows and typography come from CSS custom properties, so one override re-themes the entire toolkit.' },
+          fa: { icon: 'palette', title: 'توکنهای طراحی مشترک', body: 'رنگها، شعاعها، سایهها و تایپوگرافی از CSS custom properties میآیند؛ پس یک override کل کیت را تغییر تم میدهد.' }
+        },
+        {
+          en: { icon: 'sliders', title: 'Consistent states', body: 'Hover, focus, active, disabled, loading and readonly states look and behave consistently across the toolkit.' },
+          fa: { icon: 'sliders', title: 'حالتهای یکدست', body: 'حالتهای hover، focus، active، disabled، loading و readonly در هر هجده کامپوننت یکسان دیده میشوند و رفتار یکسانی دارند.' }
+        },
+        {
+          en: { icon: 'table-cells', title: 'Real data components', body: 'GridView, ListBox, ComboBox, TreeView and TabControl handle the heavy lifting of dashboards, not just buttons and inputs.' },
+          fa: { icon: 'table-cells', title: 'کامپوننتهای داده واقعی', body: 'GridView، ListBox، ComboBox، TreeView و TabControl بار سنگین داشبوردها را برمیدارند؛ نه فقط دکمه و ورودی.' }
+        },
+        {
+          en: { icon: 'window-restore', title: 'A real docking layout', body: 'The DockManager brings tool panels, splitters, drag & drop docking, floating windows and layout persistence - rare in a lightweight kit.' },
+          fa: { icon: 'window-restore', title: 'چیدمان داکینگ واقعی', body: 'DockManager پنلهای ابزار، اسپلیترها، داکینگ با درگانددراپ، پنجرههای شناور و ذخیره چیدمان را میآورد - در یک کیت سبک کمتر دیده میشود.' }
+        },
+        {
+          en: { icon: 'bell', title: 'Central notifications', body: 'NotifyCenter funnels every toast and alert through one component, which is how the dashboard demo wires all its messages.' },
+          fa: { icon: 'bell', title: 'اعلانهای متمرکز', body: 'NotifyCenter همه toastها و alertها را از یک کامپوننت عبور میدهد؛ دموی داشبورد هم دقیقاً همین کار را میکند.' }
+        },
+        {
+          en: { icon: 'arrows-to-dot', title: 'Smart overlays', body: 'DatePicker and ComboBox panels open as fixed overlays: they flip, clamp to the viewport and reposition while you scroll.' },
+          fa: { icon: 'arrows-to-dot', title: 'اورلیهای هوشمند', body: 'پنلهای DatePicker و ComboBox بهصورت fixed باز میشوند: جابهجا میشوند، در محدوده صفحه محبوس میشوند و هنگام اسکرول موقعیتشان اصلاح میشود.' }
+        }
+      ],
+      showcase: [
+        {
+          en: { icon: 'calendar-check', title: 'DatePicker', body: 'Persian calendar by default, Gregorian on demand, range selection with hover preview, min/max limits, optional time picker and overridable setters.' },
+          fa: { icon: 'calendar-check', title: 'DatePicker', body: 'پیشفرض تقویم شمسی، میلادی در صورت نیاز، انتخاب بازه با پیشنمایش hover، محدوده min/max، انتخابگر زمان اختیاری و متدهای setter قابل override.' }
+        },
+        {
+          en: { icon: 'sitemap', title: 'TreeView', body: 'Hierarchical data with expand/collapse, selection, icons, badges, checkboxes and AJAX lazy loading with retry, caching and request cancellation.' },
+          fa: { icon: 'sitemap', title: 'TreeView', body: 'داده سلسلهمرتبی با باز و بسته شدن، انتخاب، آیکون، badge، چکباکس و بارگذاری تنبل AJAX با retry، کش و لغو درخواست.' }
+        },
+        {
+          en: { icon: 'window-maximize', title: 'DockManager', body: 'A complete docking workspace: edge panels, tabbed documents, splitter resizing, drag guides, floating windows and saved layouts.' },
+          fa: { icon: 'window-maximize', title: 'DockManager', body: 'یک فضای کاری داکینگ کامل: پنلهای لبه، اسناد تبشده، تغییر اندازه با اسپلیتر، راهنمای درگ، پنجرههای شناور و چیدمانهای ذخیرهشده.' }
+        },
+        {
+          en: { icon: 'table', title: 'GridView & ComboBox', body: 'Server-side pagination, selection and templating in the grid; searchable, grouped and customizable dropdown lists in the combo.' },
+          fa: { icon: 'table', title: 'GridView و ComboBox', body: 'صفحهبندی سمت سرور، انتخاب و قالبدهی در گرید؛ لیستهای بازشوی جستجوپذیر، گروهبندیشده و قابل سفارشیسازی در کامبو.' }
+        },
+        {
+          en: { icon: 'window-frame', title: 'Page', body: 'The layout workhorse: titles, icons, actions, scrollable bodies and modals - every DockManager panel is a Page instance.' },
+          fa: { icon: 'window-frame', title: 'Page', body: 'موتور چیدمان: عنوان، آیکون، دکمههای عملیات، بدنه اسکرولشو و مودال - هر پنل DockManager یک نمونه Page است.' }
+        },
+        {
+          en: { icon: 'rocket', title: 'Proven in production', body: 'The bundled dashboard demo builds a full RTL Persian CRM from these components - menu bar, grid, forms, tabs and toasts working together.' },
+          fa: { icon: 'rocket', title: 'امتحانشده در عمل', body: 'دموی داشبورد همراه کیت، یک CRM کامل فارسی و RTL را با همین کامپوننتها میسازد - منوبار، گرید، فرمها، تبها و toastها در کنار هم.' }
+        }
+      ]
+    };
+
+    const COMPONENTS = [
+      { icon: 'a', name: { en: 'Button', fa: 'دکمه' }, cat: { en: 'Actions', fa: 'اکشنها' } },
+      { icon: 'input-text', name: { en: 'TextBox', fa: 'جعبه متن' }, cat: { en: 'Text input', fa: 'ورودی متن' } },
+      { icon: 'check', name: { en: 'CheckBox', fa: 'چکباکس' }, cat: { en: 'Selection', fa: 'انتخاب' } },
+      { icon: 'circle-dot', name: { en: 'RadioBox', fa: 'رادیو' }, cat: { en: 'Selection', fa: 'انتخاب' } },
+      { icon: 'list-check', name: { en: 'CheckBoxList', fa: 'چکباکس لیستی' }, cat: { en: 'Selection', fa: 'انتخاب' } },
+      { icon: 'list-ul', name: { en: 'ListBox', fa: 'لیست' }, cat: { en: 'Selection', fa: 'انتخاب' } },
+      { icon: 'circle-dot', name: { en: 'RadioBoxList', fa: 'رادیو لیستی' }, cat: { en: 'Selection', fa: 'انتخاب' } },
+      { icon: 'list-dropdown', name: { en: 'ComboBox', fa: 'کامبوباکس' }, cat: { en: 'Dropdown', fa: 'بازشو' } },
+      { icon: 'palette', name: { en: 'ColorChooser', fa: 'انتخاب‌گر رنگ' }, cat: { en: 'Input', fa: 'ورودی' } },
+      { icon: 'list', name: { en: 'ContextMenu', fa: 'منوی راست‌کلیک' }, cat: { en: 'Overlay', fa: 'روی‌هم' } },
+      { icon: 'calendar-days', name: { en: 'DatePicker', fa: 'تاریخگیر' }, cat: { en: 'Input', fa: 'ورودی' } },
+      { icon: 'table', name: { en: 'GridView', fa: 'گرید' }, cat: { en: 'Data', fa: 'داده' } },
+      { icon: 'window-frame', name: { en: 'Page', fa: 'صفحه' }, cat: { en: 'Layout', fa: 'چیدمان' } },
+      { icon: 'scroll', name: { en: 'Panel', fa: 'پنل' }, cat: { en: 'Layout', fa: 'چیدمان' } },
+      { icon: 'circle-info', name: { en: 'PropertyInfo', fa: 'اطلاعات ویژگی' }, cat: { en: 'Data', fa: 'داده' } },
+      { icon: 'folder-open', name: { en: 'FileBrowser', fa: 'مرورگر فایل' }, cat: { en: 'Data', fa: 'داده' } },
+      { icon: 'folder-tree', name: { en: 'TabControl', fa: 'تب کنترل' }, cat: { en: 'Navigation', fa: 'ناوبری' } },
+      { icon: 'bars', name: { en: 'MenuBar', fa: 'منوبار' }, cat: { en: 'Navigation', fa: 'ناوبری' } },
+      { icon: 'sitemap', name: { en: 'TreeView', fa: 'درخت' }, cat: { en: 'Navigation', fa: 'ناوبری' } },
+      { icon: 'bell', name: { en: 'NotifyCenter', fa: 'مرکز اعلان' }, cat: { en: 'Feedback', fa: 'بازخورد' } },
+      { icon: 'sliders', name: { en: 'Slider', fa: 'اسلایدر' }, cat: { en: 'Media', fa: 'رسانه' } },
+      { icon: 'window-restore', name: { en: 'DockManager', fa: 'مدیر داک' }, cat: { en: 'Layout', fa: 'چیدمان' } }
+    ];
+
+    // -- i18n ------------------------------------------------------------------
+
+    let currentLang = localStorage.getItem('intro-lang') || 'en';
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+      document.title = currentLang === 'fa'
+        ? 'معرفی Devinux Toolkits'
+        : 'Introducing Devinux Toolkits';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+    }
+
+    // -- Feature cards ----------------------------------------------------------
+
+    function featureCard(item) {
+      const content = item[currentLang];
+      const card = document.createElement('article');
+      card.className = 'intro-card';
+      card.innerHTML =
+        '<span class="intro-card__icon"><i class="fa fa-' + content.icon + '" aria-hidden="true"></i></span>' +
+        '<h3></h3><p></p>';
+      card.querySelector('h3').textContent = content.title;
+      card.querySelector('p').textContent = content.body;
+      return card;
+    }
+
+    function renderFeatures() {
+      Object.keys(GROUPS).forEach(group => {
+        const grid = document.getElementById('grid-' + group);
+        grid.textContent = '';
+        GROUPS[group].forEach(item => grid.appendChild(featureCard(item)));
+      });
+    }
+
+    // -- Component map ----------------------------------------------------------
+
+    function renderComponentMap() {
+      const grid = document.getElementById('componentMap');
+      grid.textContent = '';
+      COMPONENTS.forEach(comp => {
+        const cell = document.createElement('a');
+        cell.className = 'intro-map-item';
+        cell.href = 'docs.html';
+        cell.innerHTML =
+          '<i class="fa fa-' + comp.icon + '" aria-hidden="true"></i>' +
+          '<strong></strong><span></span>';
+        cell.querySelector('strong').textContent = comp.name[currentLang];
+        cell.querySelector('span').textContent = comp.cat[currentLang];
+        grid.appendChild(cell);
+      });
+    }
+
+    // -- Language switch ---------------------------------------------------------
+
+    const langButtons = document.querySelectorAll('.lang-btn');
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem('intro-lang', currentLang);
+        langButtons.forEach(b => b.classList.toggle('is-active', b === btn));
+        applyI18n();
+        renderFeatures();
+        renderComponentMap();
+      });
+    });
+
+    // -- Tabs ---------------------------------------------------------------------
+
+    const introTabs = document.querySelectorAll('.intro-tab');
+    const introPanels = document.querySelectorAll('.intro-panel');
+    introTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const name = tab.dataset.introTab;
+        introTabs.forEach(item => {
+          const on = item === tab;
+          item.classList.toggle('is-active', on);
+          item.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        introPanels.forEach(panel => panel.classList.toggle('is-active', panel.dataset.introPanel === name));
+      });
+    });
+
+    // -- Boot -----------------------------------------------------------------------
+
+    langButtons.forEach(b => b.classList.toggle('is-active', b.dataset.lang === currentLang));
+    applyI18n();
+    renderFeatures();
+    renderComponentMap();
+  </script>
+</body>
+</html>

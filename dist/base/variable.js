@@ -1,0 +1,86 @@
+// Devinux UI Toolkit - Design Tokens & Variables
+// Centralized design tokens for colors, typography, spacing, etc.
+export const designTokens = {
+    colors: {
+        primary: '#007bff',
+        secondary: '#6c757d',
+        success: '#28a745',
+        danger: '#dc3545',
+        warning: '#ffc107',
+        info: '#17a2b8',
+        light: '#f8f9fa',
+        dark: '#343a40',
+        white: '#ffffff',
+        black: '#000000',
+    },
+    spacing: {
+        xs: '0.25rem',
+        sm: '0.5rem',
+        md: '1rem',
+        lg: '1.5rem',
+        xl: '3rem',
+    },
+    typography: {
+        fontFamily: {
+            sans: "'IRANSans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+            mono: "'Consolas', 'Monaco', monospace",
+        },
+        fontSize: {
+            xs: '0.75rem',
+            sm: '0.875rem',
+            base: '1rem',
+            lg: '1.125rem',
+            xl: '1.25rem',
+            '2xl': '1.5rem',
+            '3xl': '1.875rem',
+            '4xl': '2.25rem',
+        },
+        fontWeight: {
+            normal: 400,
+            medium: 500,
+            semibold: 600,
+            bold: 700,
+        },
+        lineHeight: {
+            tight: 1.25,
+            normal: 1.5,
+            relaxed: 1.75,
+        },
+    },
+    borderRadius: {
+        none: '0',
+        sm: '0.125rem',
+        md: '0.25rem',
+        lg: '0.5rem',
+        xl: '0.75rem',
+        full: '9999px',
+    },
+    shadows: {
+        sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        md: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+        lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+        xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+    },
+    breakpoints: {
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1536px',
+    },
+    transitions: {
+        fast: '150ms ease',
+        normal: '200ms ease',
+        slow: '300ms ease',
+    },
+    zIndex: {
+        dropdown: 1000,
+        sticky: 1020,
+        fixed: 1030,
+        modalBackdrop: 1040,
+        modal: 1050,
+        popover: 1060,
+        tooltip: 1070,
+    },
+};
+//# sourceMappingURL=variable.js.map

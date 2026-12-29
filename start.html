@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Download Devinux UI Toolkit or build it from source - install steps, first component and every compiled file">
+  <title>Get started - Devinux UI Toolkit</title>
+  <link rel="stylesheet" href="src/styles/faw/css/all.min.css">
+  <link rel="stylesheet" href="src/styles/default.css">
+  <link rel="stylesheet" href="src/styles/site.css">
+  <link rel="stylesheet" href="src/styles/start.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">D</span>
+        Devinux
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#components">Components</a>
+        <a href="demo.html">Demos</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="intro.html">Introducing Toolkits</a>
+        <a href="docs.html">Docs</a>
+        <a href="start.html" class="active">Get started</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-labelledby="themeText" aria-pressed="false" title="Toggle color theme">
+        <i class="fa fa-moon" id="themeIcon" aria-hidden="true"></i>
+        <span id="themeText">Dark</span>
+      </button>
+
+      <div class="accent-switcher" id="accentSwitcher">
+        <button class="accent-toggle" id="accentToggle" type="button" title="Accent theme" aria-haspopup="true" aria-expanded="false">
+          <i class="fa fa-droplet" aria-hidden="true"></i>
+        </button>
+        <div class="accent-menu" role="menu">
+          <button class="accent-option is-active" type="button" role="menuitem" data-accent="blue"><span class="accent-swatch" data-accent="blue"></span><span>Blue</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="emerald"><span class="accent-swatch" data-accent="emerald"></span><span>Emerald</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="violet"><span class="accent-swatch" data-accent="violet"></span><span>Violet</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="rose"><span class="accent-swatch" data-accent="rose"></span><span>Rose</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="amber"><span class="accent-swatch" data-accent="amber"></span><span>Amber</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="sky"><span class="accent-swatch" data-accent="sky"></span><span>Sky</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <label class="accent-custom"><input type="color" id="accentCustom" value="#0d6efd"><span>Custom</span></label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="start-hero">
+      <div class="container">
+        <span class="eyebrow">Download · v1.20.0 · Zero runtime dependencies</span>
+        <h1>Take Devinux into your project</h1>
+        <p>Devinux ships as native ES modules with TypeScript declarations and one compiled stylesheet. Grab the bundle, use the compiled files one by one, or build the sources yourself — every route ends with the same import paths.</p>
+
+        <div class="start-actions">
+          <a class="devinux-button devinux-button--primary devinux-button--md" href="downloads/devinux-1.20.0.zip" download>
+            <i class="fa fa-download devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+            <span class="devinux-button__label">Download devinux-1.20.0.zip</span>
+          </a>
+          <a class="devinux-button devinux-button--outline devinux-button--md" href="docs.html">
+            <span class="devinux-button__label">Read the component docs</span>
+            <i class="fa fa-arrow-right devinux-button__icon devinux-button__icon--end" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="start-meta">
+        <span><i class="fa fa-circle-check" aria-hidden="true"></i> 22 components</span>
+          <span><i class="fa fa-circle-check" aria-hidden="true"></i> ES2022 modules</span>
+          <span><i class="fa fa-circle-check" aria-hidden="true"></i> .d.ts included</span>
+          <span><i class="fa fa-circle-check" aria-hidden="true"></i> RTL &amp; dark theme</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container start-main">
+      <!-- Install -->
+      <section class="start-section" id="install">
+        <div class="start-section-head">
+          <span class="start-section-icon"><i class="fa fa-box-open" aria-hidden="true"></i></span>
+          <div class="start-section-title">
+            <h2>Pick your install</h2>
+            <p>All three options give you the same <code>dist/</code> modules and stylesheet.</p>
+          </div>
+        </div>
+
+        <div class="start-section-body">
+          <div class="start-grid">
+            <article class="start-card is-featured">
+              <h3><i class="fa fa-file-zipper" aria-hidden="true"></i> Compiled bundle <span class="pill">Recommended</span></h3>
+              <p>The whole toolkit in one archive: compiled modules, declarations, source maps and the stylesheet.</p>
+              <ul class="start-list">
+                <li><i class="fa fa-check" aria-hidden="true"></i><span><code>dist/base</code> and <code>dist/controls</code></span></li>
+                <li><i class="fa fa-check" aria-hidden="true"></i><span><code>styles/default.css</code> + SCSS source</span></li>
+                <li><i class="fa fa-check" aria-hidden="true"></i><span><code>README.md</code> and <code>package.json</code></span></li>
+              </ul>
+              <div class="start-card-actions">
+                <a class="devinux-button devinux-button--primary devinux-button--sm" href="downloads/devinux-1.20.0.zip" download>
+                  <i class="fa fa-download devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+                  <span class="devinux-button__label">Download .zip · ~160 KB</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="start-card">
+              <h3><i class="fa fa-folder-tree" aria-hidden="true"></i> Compiled files</h3>
+              <p>Copy only what you need. Each module is standalone, so a single import pulls in just that component and the shared base.</p>
+              <ul class="start-list">
+                <li><i class="fa fa-check" aria-hidden="true"></i><span>Twenty-two component modules in <code>dist/controls</code></span></li>
+                <li><i class="fa fa-check" aria-hidden="true"></i><span>One stylesheet, no build step</span></li>
+              </ul>
+              <div class="start-card-actions">
+                <a class="devinux-button devinux-button--outline devinux-button--sm" href="src/styles/default.css" download="devinux.css">
+                  <i class="fa fa-download devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+                  <span class="devinux-button__label">default.css</span>
+                </a>
+                <a class="devinux-button devinux-button--ghost devinux-button--sm" href="#files">Browse files</a>
+              </div>
+            </article>
+
+            <article class="start-card">
+              <h3><i class="fa fa-code-branch" aria-hidden="true"></i> From source</h3>
+              <p>Work with the TypeScript and SCSS sources, then emit your own build of <code>dist/</code>.</p>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>terminal</span>
+                  <button class="code-copy" type="button" data-copy>
+                    <i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span>
+                  </button>
+                </div>
+                <pre><code>npm install
+npm run build
+npm run watch</code></pre>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- First component -->
+      <section class="start-section" id="usage">
+        <div class="start-section-head">
+          <span class="start-section-icon"><i class="fa fa-rocket" aria-hidden="true"></i></span>
+          <div class="start-section-title">
+            <h2>Your first component in four steps</h2>
+            <p>Add the stylesheet, import a module, render the component and attach it to the page.</p>
+          </div>
+        </div>
+
+        <div class="start-section-body">
+          <div class="start-step">
+            <div class="start-step-head"><span class="start-step-num">1</span> Add the stylesheet</div>
+            <p>Every component shares the same tokens, so one stylesheet covers them all.</p>
+            <div class="code-block">
+              <div class="code-head">
+                <span>index.html</span>
+                <button class="code-copy" type="button" data-copy>
+                  <i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span>
+                </button>
+              </div>
+              <pre><code><span class="tag">&lt;link</span> rel=<span class="str">"stylesheet"</span> href=<span class="str">"./styles/default.css"</span><span class="tag">&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <div class="start-step">
+            <div class="start-step-head"><span class="start-step-num">2</span> Import the modules you need</div>
+            <p>Modules are native ES modules; load the page script with <code>type="module"</code>.</p>
+            <div class="code-block">
+              <div class="code-head">
+                <span>app.js</span>
+                <button class="code-copy" type="button" data-copy>
+                  <i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span>
+                </button>
+              </div>
+              <pre><code><span class="cm">// dist/ keeps the same layout in every install</span>
+<span class="fn">import</span> { devinuxButton } <span class="fn">from</span> <span class="str">'./dist/controls/devinuxButton.js'</span>;
+<span class="fn">import</span> { devinuxTextBox } <span class="fn">from</span> <span class="str">'./dist/controls/devinuxTextBox.js'</span>;</code></pre>
+            </div>
+          </div>
+
+          <div class="start-step">
+            <div class="start-step-head"><span class="start-step-num">3</span> Create and render</div>
+            <p>Option classes bring their own defaults, so a partial object is enough. <code>render()</code> returns a <code>d</code> wrapper — <code>get(0)</code> is the DOM element.</p>
+            <div class="code-block">
+              <div class="code-head">
+                <span>app.js</span>
+                <button class="code-copy" type="button" data-copy>
+                  <i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span>
+                </button>
+              </div>
+              <pre><code><span class="fn">const</span> save = devinuxButton.<span class="fn">primary</span>({
+  label: <span class="str">'Save changes'</span>,
+  icon: <span class="str">'check'</span>,
+  onClick: () => <span class="fn">console</span>.log(<span class="str">'saved'</span>)
+});
+
+<span class="fn">const</span> email = devinuxTextBox.<span class="fn">email</span>({
+  placeholder: <span class="str">'you@example.com'</span>,
+  required: <span class="fn">true</span>
+});
+
+document.body.<span class="fn">append</span>(save.render().<span class="fn">get</span>(0));
+document.body.<span class="fn">append</span>(email.render().<span class="fn">get</span>(0));</code></pre>
+            </div>
+          </div>
+
+          <div class="start-step">
+            <div class="start-step-head"><span class="start-step-num">4</span> And that is it</div>
+            <p>The same four lines render the result below. Swap the module for any other component and the pattern stays identical.</p>
+            <div class="start-live">
+              <div class="start-live-stage" id="firstComponentStage"></div>
+              <p>Rendered live from <code>dist/controls</code> by this page.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Framework guides -->
+      <section class="start-section" id="frameworks">
+        <div class="start-section-head">
+          <span class="start-section-icon"><i class="fa fa-layer-group" aria-hidden="true"></i></span>
+          <div class="start-section-title">
+            <h2>Use it in your stack</h2>
+            <p>Devinux is framework-agnostic: the same <code>dist/</code> modules mount into any page. Pick your stack for the wiring.</p>
+          </div>
+          <a class="devinux-button devinux-button--ghost devinux-button--sm" href="downloads/devinux-1.20.0.zip" download>
+            <i class="fa fa-download devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+            <span class="devinux-button__label">Download the bundle</span>
+          </a>
+        </div>
+
+        <div class="start-section-body">
+          <div class="fw-tabs" role="tablist" aria-label="Framework guides">
+            <button class="fw-tab is-active" type="button" role="tab" aria-selected="true" data-fw="purejs"><i class="fa fa-code" aria-hidden="true"></i> Pure JS</button>
+            <button class="fw-tab" type="button" role="tab" aria-selected="false" data-fw="purets"><i class="fa fa-file-code" aria-hidden="true"></i> Pure TypeScript</button>
+            <button class="fw-tab" type="button" role="tab" aria-selected="false" data-fw="react"><i class="fa fa-react" aria-hidden="true"></i> React</button>
+            <button class="fw-tab" type="button" role="tab" aria-selected="false" data-fw="angular"><i class="fa fa-angular" aria-hidden="true"></i> Angular</button>
+            <button class="fw-tab" type="button" role="tab" aria-selected="false" data-fw="vue"><i class="fa fa-vuejs" aria-hidden="true"></i> Vue</button>
+          </div>
+
+          <div class="fw-panels">
+            <div class="fw-panel is-active" data-fw-panel="purejs">
+              <p class="fw-lead">No bundler, no build step. Keep the toolkit folder next to your page and import any component directly from <code>dist/</code>.</p>
+              <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">1</span> Folder layout</div>
+                <div class="code-block">
+                  <div class="code-head"><span>your-site/</span></div>
+                  <pre><code>your-site/
+├── index.html
+├── styles/
+│   ├── default.css          <span class="cm"># from the bundle</span>
+│   └── iransans/            <span class="cm"># webfont</span>
+└── dist/
+    ├── base/                <span class="cm"># required shared module</span>
+    └── controls/            <span class="cm"># pick any component</span></code></pre>
+                </div>
+              </div>
+              <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">2</span> index.html</div>
+                <div class="code-block">
+                  <div class="code-head"><span>index.html</span><button class="code-copy" type="button" data-copy><i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+                  <pre><code><span class="tag">&lt;link</span> rel=<span class="str">"stylesheet"</span> href=<span class="str">"./styles/default.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> id=<span class="str">"app"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+<span class="tag">&lt;script</span> type=<span class="str">"module"</span><span class="tag">&gt;</span>
+  <span class="fn">import</span> { devinuxButton } <span class="fn">from</span> <span class="str">'./dist/controls/devinuxButton.js'</span>;
+
+  document.<span class="fn">getElementById</span>(<span class="str">'app'</span>)
+    .<span class="fn">append</span>(devinuxButton.<span class="fn">primary</span>({
+      label: <span class="str">'Save'</span>,
+      icon: <span class="str">'check'</span>
+    }).<span class="fn">render</span>().<span class="fn">get</span>(<span class="fn">0</span>));
+<span class="tag">&lt;/script&gt;</span></code></pre>
+                </div>
+              </div>
+              <p class="fw-hint">Serve the folder over HTTP — native ES modules do not load from <code>file://</code>.</p>
+            </div>
+
+            <div class="fw-panel" data-fw-panel="purets">
+              <p class="fw-lead">The modules are written in TypeScript and ship with their own <code>.d.ts</code> declarations. Import the compiled modules with <code>.js</code> specifiers and full typing just works.</p>
+              <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">1</span> tsconfig.json</div>
+                <div class="code-block">
+                  <div class="code-head"><span>tsconfig.json</span><button class="code-copy" type="button" data-copy><i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+                  <pre><code>{
+  <span class="str">"compilerOptions"</span>: {
+    <span class="str">"target"</span>: <span class="str">"ES2022"</span>,
+    <span class="str">"module"</span>: <span class="str">"NodeNext"</span>,
+    <span class="str">"moduleResolution"</span>: <span class="str">"NodeNext"</span>,
+    <span class="str">"lib"</span>: [<span class="str">"ES2022"</span>, <span class="str">"DOM"</span>, <span class="str">"DOM.Iterable"</span>],
+    <span class="str">"strict"</span>: <span class="fn">true</span>
+  }
+}</code></pre>
+                </div>
+              </div>
+              <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">2</span> app.ts</div>
+                <div class="code-block">
+                  <div class="code-head"><span>app.ts</span><button class="code-copy" type="button" data-copy><i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+                  <pre><code><span class="fn">import</span> { devinuxButton } <span class="fn">from</span> <span class="str">'./devinux/dist/controls/devinuxButton.js'</span>;
+<span class="fn">import</span> { devinuxTextBox } <span class="fn">from</span> <span class="str">'./devinux/dist/controls/devinuxTextBox.js'</span>;
+
+<span class="fn">const</span> email = devinuxTextBox.<span class="fn">email</span>({
+  placeholder: <span class="str">'you@example.com'</span>,
+  required: <span class="fn">true</span>
+});
+
+<span class="fn">const</span> save = devinuxButton.<span class="fn">primary</span>({
+  label: <span class="str">'Save changes'</span>,
+  icon: <span class="str">'check'</span>,
+  onClick: () =&gt; <span class="fn">console</span>.log(<span class="str">'saved'</span>)
+});
+
+document.body.<span class="fn">append</span>(save.render().<span class="fn">get</span>(0)!, email.render().<span class="fn">get</span>(0)!);</code></pre>
+                </div>
+              </div>
+              <p class="fw-hint">Options, panel types and every component class are exported types — editors give you autocomplete for the whole toolkit.</p>
+            </div>
+
+            <div class="fw-panel" data-fw-panel="react">
+              <p class="fw-lead">Mount the rendered element into a plain <code>&lt;div&gt;</code> from <code>useEffect</code> and clean it up on unmount. Devinux owns its DOM node, so React never re-renders it.</p>
+              <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">1</span> Copy <code>dist/</code> + <code>styles/</code> into <code>src/devinux/</code> (or <code>public/</code>)</div>
+                <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">2</span> DevinuxButton.tsx</div>
+                <div class="code-block">
+                  <div class="code-head"><span>DevinuxButton.tsx</span><button class="code-copy" type="button" data-copy><i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+                  <pre><code><span class="fn">import</span> { useEffect, useRef } <span class="fn">from</span> <span class="str">'react'</span>;
+<span class="fn">import</span> { devinuxButton } <span class="fn">from</span> <span class="str">'../devinux/dist/controls/devinuxButton.js'</span>;
+<span class="fn">import</span> <span class="str">'../devinux/styles/default.css'</span>;
+
+interface Props {
+  label: string;
+  icon?: string;
+  onSave?: () =&gt; void;
+}
+
+<span class="fn">export function</span> DevinuxButton({ label, icon, onSave }: Props) {
+  <span class="fn">const</span> host = useRef&lt;HTMLDivElement&gt;(null);
+
+  useEffect(() =&gt; {
+    <span class="fn">const</span> node = host.current;
+    <span class="fn">if</span> (!node) <span class="fn">return</span>;
+    <span class="fn">const</span> button = devinuxButton.<span class="fn">primary</span>({ label, icon, onClick: onSave });
+    node.appendChild(button.render().<span class="fn">get</span>(0)!);
+    <span class="fn">return</span> () =&gt; button.destroy();
+  }, [label, icon, onSave]);
+
+  <span class="fn">return</span> &lt;div ref={host} /&gt;;
+}</code></pre>
+                </div>
+              </div>
+              <p class="fw-hint">The same pattern works for every component — Button, TextBox, Page, TabControl, GridView, TreeView or DockManager.</p>
+            </div>
+
+            <div class="fw-panel" data-fw-panel="angular">
+              <p class="fw-lead">Render into a view child element from <code>ngAfterViewInit</code> and destroy the component in <code>ngOnDestroy</code>. Put the toolkit in <code>src/assets/devinux/</code>.</p>
+              <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">1</span> Copy <code>dist/</code> + <code>styles/</code> into <code>src/assets/devinux/</code></div>
+                <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">2</span> save-button.component.ts</div>
+                <div class="code-block">
+                  <div class="code-head"><span>save-button.component.ts</span><button class="code-copy" type="button" data-copy><i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+                  <pre><code><span class="fn">import</span> {
+  Component, ViewChild, ElementRef, AfterViewInit, OnDestroy
+} <span class="fn">from</span> <span class="str">'@angular/core'</span>;
+<span class="fn">import</span> { devinuxButton } <span class="fn">from</span> <span class="str">'src/assets/devinux/dist/controls/devinuxButton.js'</span>;
+
+@Component({
+  selector: <span class="str">'app-save-button'</span>,
+  template: <span class="str">'&lt;div #host&gt;&lt;/div&gt;'</span>,
+  standalone: <span class="fn">true</span>
+})
+<span class="fn">export class</span> SaveButtonComponent implements AfterViewInit, OnDestroy {
+  @ViewChild(<span class="str">'host'</span>) host!: ElementRef&lt;HTMLDivElement&gt;;
+  <span class="fn">private</span> button: { destroy?: () =&gt; void } | <span class="fn">null</span> = <span class="fn">null</span>;
+
+  ngAfterViewInit(): <span class="fn">void</span> {
+    <span class="fn">this</span>.button = devinuxButton.<span class="fn">primary</span>({ label: <span class="str">'Save'</span>, icon: <span class="str">'check'</span> });
+    <span class="fn">this</span>.host.nativeElement.appendChild(<span class="fn">this</span>.button.render().<span class="fn">get</span>(0));
+  }
+
+  ngOnDestroy(): <span class="fn">void</span> {
+    <span class="fn">this</span>.button?.destroy?.();
+  }
+}</code></pre>
+                </div>
+              </div>
+              <p class="fw-hint">Add <code>styles/default.css</code> to <code>angular.json</code> styles once. Font Awesome icons come from the bundled <code>faw/css/all.min.css</code>.</p>
+            </div>
+
+            <div class="fw-panel" data-fw-panel="vue">
+              <p class="fw-lead">Composition API: mount in <code>onMounted</code>, clean up in <code>onBeforeUnmount</code>. Drop the toolkit into <code>public/devinux/</code>.</p>
+              <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">1</span> Copy <code>dist/</code> + <code>styles/</code> into <code>public/devinux/</code></div>
+                <div class="fw-block">
+                <div class="fw-note"><span class="fw-num">2</span> DevinuxButton.vue</div>
+                <div class="code-block">
+                  <div class="code-head"><span>DevinuxButton.vue</span><button class="code-copy" type="button" data-copy><i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+                  <pre><code>&lt;script setup&gt;
+<span class="fn">import</span> { ref, onMounted, onBeforeUnmount } <span class="fn">from</span> <span class="str">'vue'</span>;
+<span class="fn">import</span> { devinuxButton } <span class="fn">from</span> <span class="str">'/devinux/dist/controls/devinuxButton.js'</span>;
+
+<span class="fn">const</span> host = ref&lt;HTMLElement | null&gt;(null);
+<span class="fn">let</span> button: { destroy?: () =&gt; void } | <span class="fn">null</span> = <span class="fn">null</span>;
+
+onMounted(() =&gt; {
+  button = devinuxButton.<span class="fn">primary</span>({ label: <span class="str">'Save'</span>, icon: <span class="str">'check'</span> });
+  host.value?.appendChild(button.render().<span class="fn">get</span>(0));
+});
+
+onBeforeUnmount(() =&gt; button?.destroy?.());
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div ref="host"&gt;&lt;/div&gt;
+&lt;/template&gt;</code></pre>
+                </div>
+              </div>
+              <p class="fw-hint">Import <code>/devinux/styles/default.css</code> once in your main entry.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Files -->
+      <section class="start-section" id="files">
+        <div class="start-section-head">
+          <span class="start-section-icon"><i class="fa fa-folder-open" aria-hidden="true"></i></span>
+          <div class="start-section-title">
+            <h2>Component files</h2>
+            <p>Download a single module and its declarations, or grab everything in the bundle.</p>
+          </div>
+        </div>
+
+        <div class="start-section-body">
+          <div class="table-wrap">
+            <table class="file-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Category</th>
+                  <th>Module</th>
+                  <th>Types</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Button</td>
+                  <td>Actions</td>
+                  <td><a href="dist/controls/devinuxButton.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxButton.js</a></td>
+                  <td><a href="dist/controls/devinuxButton.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>DatePicker</td>
+                  <td>Input</td>
+                  <td><a href="dist/controls/devinuxDatePicker.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxDatePicker.js</a></td>
+                  <td><a href="dist/controls/devinuxDatePicker.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>TextBox</td>
+                  <td>Text input</td>
+                  <td><a href="dist/controls/devinuxTextBox.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxTextBox.js</a></td>
+                  <td><a href="dist/controls/devinuxTextBox.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>CheckBox</td>
+                  <td>Selection</td>
+                  <td><a href="dist/controls/devinuxCheckBox.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxCheckBox.js</a></td>
+                  <td><a href="dist/controls/devinuxCheckBox.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>RadioBox</td>
+                  <td>Selection</td>
+                  <td><a href="dist/controls/devinuxRadioBox.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxRadioBox.js</a></td>
+                  <td><a href="dist/controls/devinuxRadioBox.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>CheckBoxList</td>
+                  <td>Selection</td>
+                  <td><a href="dist/controls/devinuxCheckBoxList.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxCheckBoxList.js</a></td>
+                  <td><a href="dist/controls/devinuxCheckBoxList.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>RadioBoxList</td>
+                  <td>Selection</td>
+                  <td><a href="dist/controls/devinuxRadioBoxList.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxRadioBoxList.js</a></td>
+                  <td><a href="dist/controls/devinuxRadioBoxList.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>ComboBox</td>
+                  <td>Dropdown</td>
+                  <td><a href="dist/controls/devinuxComboBox.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxComboBox.js</a></td>
+                  <td><a href="dist/controls/devinuxComboBox.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>Page</td>
+                  <td>Layout</td>
+                  <td><a href="dist/controls/devinuxPage.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxPage.js</a></td>
+                  <td><a href="dist/controls/devinuxPage.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>TabControl</td>
+                  <td>Navigation</td>
+                  <td><a href="dist/controls/devinuxTabControl.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxTabControl.js</a></td>
+                  <td><a href="dist/controls/devinuxTabControl.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>MenuBar</td>
+                  <td>Navigation</td>
+                  <td><a href="dist/controls/devinuxMenuBar.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxMenuBar.js</a></td>
+                  <td><a href="dist/controls/devinuxMenuBar.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>NotifyCenter</td>
+                  <td>Feedback</td>
+                  <td><a href="dist/controls/devinuxNotifyCenter.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxNotifyCenter.js</a></td>
+                  <td><a href="dist/controls/devinuxNotifyCenter.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>DockManager</td>
+                  <td>Layout</td>
+                  <td><a href="dist/controls/devinuxDockManager.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxDockManager.js</a></td>
+                  <td><a href="dist/controls/devinuxDockManager.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>TreeView</td>
+                  <td>Navigation</td>
+                  <td><a href="dist/controls/devinuxTreeView.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxTreeView.js</a></td>
+                  <td><a href="dist/controls/devinuxTreeView.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>Slider</td>
+                  <td>Media</td>
+                  <td><a href="dist/controls/devinuxSlider.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxSlider.js</a></td>
+                  <td><a href="dist/controls/devinuxSlider.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>GridView</td>
+                  <td>Data</td>
+                  <td><a href="dist/controls/devinuxGridView.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxGridView.js</a></td>
+                  <td><a href="dist/controls/devinuxGridView.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>ListBox</td>
+                  <td>Selection</td>
+                  <td><a href="dist/controls/devinuxListBox.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxListBox.js</a></td>
+                  <td><a href="dist/controls/devinuxListBox.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>ColorChooser</td>
+                  <td>Input</td>
+                  <td><a href="dist/controls/devinuxColorChooser.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxColorChooser.js</a></td>
+                  <td><a href="dist/controls/devinuxColorChooser.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>ContextMenu</td>
+                  <td>Overlay</td>
+                  <td><a href="dist/controls/devinuxContextMenu.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxContextMenu.js</a></td>
+                  <td><a href="dist/controls/devinuxContextMenu.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>FileBrowser</td>
+                  <td>Data</td>
+                  <td><a href="dist/controls/devinuxFileBrowser.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxFileBrowser.js</a></td>
+                  <td><a href="dist/controls/devinuxFileBrowser.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>Panel</td>
+                  <td>Layout</td>
+                  <td><a href="dist/controls/devinuxPanel.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxPanel.js</a></td>
+                  <td><a href="dist/controls/devinuxPanel.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>PropertyInfo</td>
+                  <td>Data</td>
+                  <td><a href="dist/controls/devinuxPropertyInfo.js" download><i class="fa fa-download" aria-hidden="true"></i> devinuxPropertyInfo.js</a></td>
+                  <td><a href="dist/controls/devinuxPropertyInfo.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>Base</td>
+                  <td>Shared</td>
+                  <td><a href="dist/base/devinux.js" download><i class="fa fa-download" aria-hidden="true"></i> devinux.js</a></td>
+                  <td><a href="dist/base/devinux.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+                <tr>
+                  <td>Variables</td>
+                  <td>Shared</td>
+                  <td><a href="dist/base/variable.js" download><i class="fa fa-download" aria-hidden="true"></i> variable.js</a></td>
+                  <td><a href="dist/base/variable.d.ts" download><i class="fa fa-download" aria-hidden="true"></i> .d.ts</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next steps -->
+      <section class="start-section" id="next">
+        <div class="start-section-head">
+          <span class="start-section-icon"><i class="fa fa-map-signs" aria-hidden="true"></i></span>
+          <div class="start-section-title">
+            <h2>Next steps</h2>
+            <p>Every option, event and method lives next to a live preview.</p>
+          </div>
+        </div>
+
+        <div class="start-section-body">
+          <div class="next-grid">
+            <a class="next-card" href="docs.html">
+              <strong><i class="fa fa-book" aria-hidden="true"></i> Component reference</strong>
+              <span>Options, defaults, events, methods and usage for all twenty-two components.</span>
+            </a>
+            <a class="next-card" href="demo.html">
+              <strong><i class="fa fa-flask" aria-hidden="true"></i> Interactive explorer</strong>
+              <span>Toggle every variant, state and direction without writing code.</span>
+            </a>
+            <a class="next-card" href="docs.html#shared">
+              <strong><i class="fa fa-layer-group" aria-hidden="true"></i> Shared options</strong>
+              <span><code>rtl</code>, <code>dir</code>, <code>className</code>, <code>style</code> and <code>disabled</code>.</span>
+            </a>
+            <a class="next-card" href="downloads/devinux-1.20.0.zip" download>
+              <strong><i class="fa fa-file-zipper" aria-hidden="true"></i> Download again</strong>
+              <span>devinux-1.20.0.zip - modules, declarations and stylesheet.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Devinux UI Toolkit. Built with TypeScript.</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#components">Components</a></li>
+        <li><a href="demo.html">Demos</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="intro.html">Introducing Toolkits</a></li>
+        <li><a href="start.html">Get started</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    root.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
+
+    function syncThemeButton() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeIcon.className = dark ? 'fa fa-sun' : 'fa fa-moon';
+      themeText.textContent = dark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncThemeButton();
+    });
+
+    syncThemeButton();
+
+
+    // Accent theme switcher
+    const accentSwitcher = document.getElementById('accentSwitcher');
+    const accentToggle = document.getElementById('accentToggle');
+    const accentOptions = accentSwitcher.querySelectorAll('.accent-option');
+    const accentCustom = document.getElementById('accentCustom');
+
+    function hexToRgb(hex) {
+      const value = hex.replace('#', '');
+      const full = value.length === 3 ? value.split('').map(ch => ch + ch).join('') : value;
+      const num = parseInt(full, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function applyAccent(name, hex) {
+      if (name === 'custom' && hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--color-primary', hex);
+        rootStyle.setProperty('--primary', hex);
+        rootStyle.setProperty('--accent-fg', hex);
+        rootStyle.setProperty('--color-primary-text', hex);
+        rootStyle.setProperty('--primary-soft', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.12)');
+        document.documentElement.removeAttribute('data-accent');
+        localStorage.setItem('accent', 'custom');
+        localStorage.setItem('accent-custom', hex);
+      } else {
+        document.documentElement.style.removeProperty('--color-primary');
+        document.documentElement.style.removeProperty('--primary');
+        document.documentElement.style.removeProperty('--accent-fg');
+        document.documentElement.style.removeProperty('--color-primary-text');
+        document.documentElement.style.removeProperty('--primary-soft');
+        document.documentElement.setAttribute('data-accent', name);
+        localStorage.setItem('accent', name);
+        localStorage.removeItem('accent-custom');
+      }
+      accentOptions.forEach(option => option.classList.toggle('is-active', option.dataset.accent === name));
+      accentCustom.value = name === 'custom' ? hex : (accentCustom.value);
+    }
+
+    function initAccent() {
+      const saved = localStorage.getItem('accent') || 'blue';
+      const custom = localStorage.getItem('accent-custom');
+      if (saved === 'custom' && custom) {
+        applyAccent('custom', custom);
+      } else {
+        applyAccent(saved);
+      }
+    }
+
+    accentToggle.addEventListener('click', () => {
+      const open = accentSwitcher.classList.toggle('is-open');
+      accentToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', event => {
+      if (!accentSwitcher.contains(event.target)) {
+        accentSwitcher.classList.remove('is-open');
+        accentToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    accentOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        applyAccent(option.dataset.accent);
+        accentSwitcher.classList.remove('is-open');
+      });
+    });
+
+    accentCustom.addEventListener('input', () => applyAccent('custom', accentCustom.value));
+
+    initAccent();
+    // Framework guide tabs
+    const fwTabs = document.querySelectorAll('.fw-tab');
+    const fwPanels = document.querySelectorAll('.fw-panel');
+    fwTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const name = tab.dataset.fw;
+        fwTabs.forEach(t => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        fwPanels.forEach(panel => panel.classList.toggle('is-active', panel.dataset.fwPanel === name));
+      });
+    });
+
+    // Copy a code block to the clipboard.
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const block = button.closest('.code-block');
+        const code = block?.querySelector('pre code');
+        if (!code) return;
+
+        try {
+          await copyText(code.textContent);
+          button.classList.add('is-done');
+          button.innerHTML = '<i class="fa fa-check" aria-hidden="true"></i><span>Copied</span>';
+
+          setTimeout(() => {
+            button.classList.remove('is-done');
+            button.innerHTML = '<i class="fa fa-copy" aria-hidden="true"></i><span>Copy</span>';
+          }, 1600);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.querySelector('span').textContent = 'Press Ctrl+C';
+        }
+      });
+    });
+  </script>
+  <script type="module">
+    import { devinuxButton } from './dist/controls/devinuxButton.js';
+    import { devinuxTextBox } from './dist/controls/devinuxTextBox.js';
+
+    const stage = document.getElementById('firstComponentStage');
+    if (stage) {
+      const save = devinuxButton.primary({
+        label: 'Save changes',
+        icon: 'check',
+        onClick: () => console.log('saved')
+      });
+
+      const email = devinuxTextBox.email({
+        placeholder: 'you@example.com',
+        required: true
+      });
+
+      stage.append(save.render().get(0), email.render().get(0));
+    }
+  </script>
+</body>
+</html>

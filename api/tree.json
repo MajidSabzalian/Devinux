@@ -1,0 +1,26 @@
+[
+  {
+    "id": "src",
+    "text": "src",
+    "icon": "folder",
+    "lazy": true,
+    "url": "/api/tree-src.json"
+  },
+  {
+    "id": "dist",
+    "text": "dist",
+    "icon": "folder",
+    "lazy": true,
+    "url": "/api/tree-dist.json"
+  },
+  {
+    "id": "package",
+    "text": "package.json",
+    "icon": "file-code"
+  },
+  {
+    "id": "readme",
+    "text": "README.md",
+    "icon": "file-lines"
+  }
+]

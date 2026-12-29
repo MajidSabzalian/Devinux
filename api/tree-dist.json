@@ -1,0 +1,12 @@
+[
+  {
+    "id": "dist-controls",
+    "text": "controls",
+    "icon": "folder"
+  },
+  {
+    "id": "dist-js",
+    "text": "devinux.js",
+    "icon": "file-code"
+  }
+]

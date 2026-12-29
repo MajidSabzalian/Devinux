@@ -1,0 +1,408 @@
+[
+  {
+    "ver": "1.0.0",
+    "items": [
+      "create project structure",
+      "create base classes (d, devinux, devinuxEvents)",
+      "create design tokens (variable.ts)",
+      "create GridView component",
+      "create Text component",
+      "create index.html landing page with demos"
+    ]
+  },
+  {
+    "ver": "1.0.1",
+    "items": [
+      "remove Text component",
+      "remove Text demo from index.html",
+      "remove Text styles from default.scss",
+      "remove Font Awesome CDN reference"
+    ]
+  },
+  {
+    "ver": "1.0.2",
+    "items": [
+      "remove GridView component",
+      "remove GridView demo from index.html",
+      "remove GridView styles from default.scss"
+    ]
+  },
+  {
+    "ver": "1.0.3",
+    "items": [
+      "create TextBox component",
+      "remove TextBox component",
+      "create Button component",
+      "remove Button component",
+      "clear demo page (index.html)",
+      "project reset to base structure only"
+    ]
+  },
+  {
+    "ver": "1.0.4",
+    "items": [
+      "create Button component (devinuxButton.ts)",
+      "add Button Option class (devinuxButtonOption)",
+      "add Button styles to default.scss under .devinux { &.button }",
+      "add Button demo to index.html",
+      "add Font Awesome CDN for icons",
+      "support variants, sizes, icons, loading, RTL, link buttons"
+    ]
+  },
+  {
+    "ver": "1.1.0",
+    "items": [
+      "fix render() to build elements with d.create() in all components",
+      "rewrite Button to match the component standard and fix TypeScript errors",
+      "fix CheckBox and RadioBox double toggle and focus/blur handling",
+      "fix CheckBoxList and RadioBoxList per-item disabled state and duplicate change events",
+      "apply the option style map in every component",
+      "add shared escapeHtml and applyStyles helpers to the base class",
+      "add styles for TextBox, CheckBox, RadioBox, CheckBoxList, RadioBoxList and ComboBox",
+      "align .devinux-button style selectors with the generated class names",
+      "add tsconfig.json, npm build scripts and sass build",
+      "wire demo.html to the compiled components and add a Button demo",
+      "update index.html component status"
+    ]
+  },
+  {
+    "ver": "1.1.1",
+    "items": [
+      "redesign demo.html as a component explorer: one component is rendered at a time",
+      "add searchable sidebar, per-component example groups and preview header",
+      "add usage code panel with copy-to-clipboard fallback for file:// pages",
+      "add reset button, deep links via location.hash and arrow-key navigation",
+      "add dedicated Button demo with 21 examples",
+      "add live output panels for TextBox, CheckBox, CheckBoxList, RadioBox and RadioBoxList",
+      "add dark/light theme toggle with persisted preference",
+      "fix RadioBox class sync when another radio in the same group is selected",
+      "apply indeterminate state to the native checkbox input on render",
+      "clear the indeterminate class when an indeterminate checkbox is clicked",
+      "add --color-on-accent token so button labels stay readable in dark themes"
+    ]
+  },
+  {
+    "ver": "1.2.0",
+    "items": [
+      "rewrite ComboBox as an accessible combobox: input + listbox panel, ARIA states and full keyboard navigation",
+      "add local search filtering to ComboBox",
+      "add remote (AJAX) mode to ComboBox with url, fetcher, params, headers, method, credentials and responseMapper",
+      "add page based pagination with infinite scroll and a Load more fallback button",
+      "add debounced server side search, request cancellation and an error state",
+      "add load/loadMore/reload/search/open/close/toggle, setRemote/getRemote and setPageSize/getPageSize",
+      "restyle ComboBox and keep the native select fallback for static markup",
+      "add search and AJAX examples (infinite scroll, load more) to the component explorer",
+      "document the ComboBox remote options, AJAX contract and live previews in docs.html",
+      "fix demo output contrast and let open dropdowns escape example cards"
+    ]
+  },
+  {
+    "ver": "1.3.0",
+    "items": [
+      "add the Page component (devinuxPage) with portalTo() and modalTo() mount modes",
+      "add window controls: close, minimize, maximize, restore and fullscreen",
+      "add configurable width, height, min/max sizes and corner radius",
+      "add title, icon and a default footer area that accepts buttons",
+      "add addButton, setButtons, clearButtons, setSize, setContent and state helpers",
+      "add draggable modal headers, backdrop dismissal, Escape handling, focus trap and scroll lock",
+      "render the Page header and footer only in modal mode; portal mounts render content only",
+      "fix Page dragging so the offset is absolute and clamped to the viewport",
+      "add devinuxPage.modal() and devinuxPage.portal() factories",
+      "add Page styles to default.scss with light/dark and RTL support",
+      "add Page examples (portal, modal, window controls, RTL, footer) to the component explorer",
+      "document the Page options, methods and live preview in docs.html",
+      "update the landing page component count and available cards"
+    ]
+  },
+  {
+    "ver": "1.4.0",
+    "items": [
+      "add the TabControl component (devinuxTabControl) with an accessible tablist and tabpanels",
+      "render every tab panel through a devinuxPage (portal mode) and accept Page instances as content",
+      "add lazy page creation, keep alive panels and per-tab page options",
+      "add keyboard navigation (arrows, Home, End), RTL arrow direction, sizes and fill",
+      "add addItem, removeItem, select, getPage, getPages and refresh helpers",
+      "add TabControl styles to default.scss",
+      "add TabControl examples (basics, appearance, interactions) to the component explorer",
+      "document the TabControl options, methods and live preview in docs.html",
+      "restructure docs.html component sections into TabControl tabs (Live preview, Events, Usage, Options, ...)",
+      "add the TabControl card to the landing page"
+    ]
+  },
+  {
+    "ver": "1.5.0",
+    "items": [
+      "add the Slider component (devinuxSlider) with item based slides",
+      "support four movement directions: left, right, up and down",
+      "support relative slide and absolute cross-fade positioning",
+      "size the viewport from the item content by default and allow a fixed height",
+      "add image items with object-fit, captions, content items and link wrappers",
+      "float item content over the picture for image items so the picture stays full bleed",
+      "add bullets with configurable position, shape and click behaviour",
+      "add next/prev arrows whose icons follow the direction",
+      "add autoplay with interval, initial timeout, hover pause and a timer progress bar",
+      "add a timer bar driven by the same interval so the bar always matches the countdown",
+      "add next, prev, goTo, play, pause, isPlaying, addItem, removeItem and setter helpers",
+      "add devinuxSlider.create() and devinuxSlider.image() factories",
+      "add Slider styles to default.scss with light/dark and RTL support",
+      "add Slider examples (content, direction, position, bullets, autoplay, interactions) to the component explorer",
+      "document the Slider options, methods, events and live preview in docs.html",
+      "add the Slider card to the landing page",
+      "add the Get started page with the bundle download, install options and a four-step usage guide",
+      "add the pack script that rebuilds downloads/devinux-<version>.zip",
+      "link the download page from the header, footer, landing hero and docs setup"
+    ]
+  },
+  {
+    "ver": "1.6.0",
+    "items": [
+      "add the GridView component (devinuxGridView) with full data-grid features",
+      "add devinuxGridViewColumn class with key, header, footer, type, value, parent, treeview, sortable, filterable, fixed, fill, width, align, formatter, icon, max",
+      "add rich column types: avatar, progress bar and star rating (with a per-column max)",
+      "add a wide grid demo (14 columns) using avatars, progress, ratings, badges, grouping and a footer",
+      "add grouping on columns with colspan group header rows",
+      "add loading state and AJAX load via url, fetcher, params and responseMapper",
+      "add column value formatting via column formatter and valueFormatterAll",
+      "add local and AJAX filtering, sorting and paging (first/prev/1/2/3/next/last, custom page size)",
+      "add TreeGridView mode using parent/child relations with expand/collapse",
+      "add fixed columns (vertical, horizontal, both) and fill-width columns",
+      "add reorderable columns, show/hide header/footer, checkboxes and row numbers",
+      "add logger methods (log, getLogs, clearLogs) and events (row click, sort, filter, page, group, load, error)",
+      "add GridView examples (basics, sorting/filtering, grouping/tree, formatting/footer, fixed columns) to the explorer",
+      "document the GridView options, methods, events and live preview in docs.html",
+      "add the GridView card to the landing page",
+      "review and tidy the GridView: consistent member order, private helpers, local sorting, group paging, working pager, fixed-column and tree fixes",
+      "hide the footer row and auto-scroll wide grids when no column defines a footer",
+      "fix the filter row alignment so it sits directly under its header cell and honour column widths with a colgroup",
+      "bump version to 1.6.0"
+    ]
+  },
+  {
+    "ver": "1.7.0",
+    "items": [
+      "add the ListBox component (devinuxListBox) with single and multi selection modes",
+      "add per-item checkbox/radio indicators, icons, descriptions and disabled state",
+      "add pagination with first/prev/next/last, page numbers and a page-size selector",
+      "keep the selection stable across pages and expose selectValue, deselectValue, toggleValue, selectAll and clearSelection",
+      "add keyboard navigation with arrows, Enter and Space",
+      "add local filtering through a search box above the list",
+      "add an AJAX data source (url or fetcher) with debounced server search, request cancellation, a loading state and error handling",
+      "add ListBox styles to default.scss with light/dark and RTL support",
+      "add ListBox examples (selection modes, pagination, filtering, AJAX data source, states, interactions) to the component explorer",
+      "document the ListBox options, methods, events and live preview in docs.html",
+      "add the ListBox card to the landing page",
+      "bump version to 1.7.0"
+    ]
+  },
+  {
+    "ver": "1.8.0",
+    "items": [
+      "add the MenuBar component (devinuxMenuBar) modelled after the Windows Forms menu strip",
+      "add an icon area and a label area (title + description) for every menu item",
+      "add keyboard shortcuts that are shown next to the title and can fire the item",
+      "add enable/disable state for the whole bar and for single items",
+      "add separator lines between items",
+      "add nested (multi level) submenus opened on hover or click",
+      "add checked/checkable items and keyboard navigation (arrows, Home, End, Enter, Escape)",
+      "add outside click handling and document shortcut listeners with cleanup in destroy",
+      "render menus with position: fixed so panels float above the whole page and are not clipped by the layout",
+      "position open panels by script for both LTR and RTL (top level drops down aligned to the trigger, submenus open to the right in LTR and to the left in RTL)",
+      "flip and clamp panels to stay inside the viewport and reposition them on window resize and scroll",
+      "give every panel its own dir attribute so portalled panels keep the correct RTL text direction, shortcut placement and submenu arrow",
+      "add RTL support for the bar and for the submenu direction",
+      "add MenuBar styles to default.scss",
+      "add MenuBar examples (basics, icons/descriptions/shortcuts, lines and states, nested menu, RTL) to the component explorer",
+      "document the MenuBar options, item fields, methods, events and live preview in docs.html",
+      "add the MenuBar card to the landing page",
+      "bump version to 1.8.0"
+    ]
+  },
+  {
+    "ver": "1.9.0",
+    "items": [
+      "add the Dashboard demo page (dashboard.html + src/dashboard.ts): an RTL Persian CRM dashboard built only from Devinux components",
+      "add KPI cards with sparklines for revenue, open deals, new leads, win rate, active customers and average sales cycle",
+      "add SVG sales-vs-target line chart with week/month/quarter range switching through RadioBoxList and series toggles through CheckBoxList",
+      "add sales funnel, lead source donut, top products, sales reps performance, active campaign Slider and recent activity feed",
+      "add pipeline TabControl with leads, deals, customers, activities and invoices GridViews, each with Persian pager texts, badges, progress bars, ratings and footers",
+      "give grid columns explicit widths so headers stay readable and wide tables scroll horizontally with a slim scrollbar",
+      "add today's tasks ListBox with filtering, multi selection, pagination and an urgent-only CheckBox filter",
+      "add top bar with MenuBar app menu, search TextBox, theme toggle and notifications, plus a sidebar with badges and a sticky top bar",
+      "add a new-lead modal Page with TextBox, ComboBox, RadioBoxList and CheckBoxList fields, validation hints and a save toast",
+      "add light and dark theme support with persisted preference, responsive layout and RTL Persian typography",
+      "balance the dashboard columns and add the Dashboard link to the navigation and footer of index.html, demo.html, docs.html and start.html",
+      "add the Live dashboard demo button to the landing page hero and update the components stat to 13",
+      "document the demo pages in README.md and bump version to 1.9.0"
+    ]
+  },
+  {
+    "ver": "1.9.1",
+    "items": [
+      "bundle the IRANSans webfont (woff2/woff) with the toolkit stylesheet through @font-face declarations",
+      "use IRANSans as the default sans font stack in default.scss, site.css, the dashboard skin and the design tokens",
+      "ship the styles/iransans folder in the download archive and document it in README.md",
+      "bump version to 1.9.1"
+    ]
+  },
+  {
+    "ver": "1.10.0",
+    "items": [
+      "add the NotifyCenter component (devinuxNotifyCenter) as the single hub for all system messages",
+      "support logical placement anchors (vertical and horizontal near/center/far), types, source, icon, color, title, text, timeout, interval, progress, closable state and max visible overflow",
+      "add RTL support, pause on hover, exit animation, callbacks and static shared convenience delegates",
+      "migrate the dashboard toast system to a shared NotifyCenter instance with an RTL bottom-inline-end placement",
+      "add NotifyCenter explorer examples, documentation section, live preview and landing page card",
+      "bump version to 1.10.0"
+    ]
+  },
+  {
+    "ver": "1.10.1",
+    "items": [
+      "move every page's inline style block into its own stylesheet under src/styles (index.css, demo.css, docs.css, start.css, dashboard.css)",
+      "load Font Awesome locally from src/styles/faw/css/all.min.css in every page instead of the CDN",
+      "document the page stylesheets and local Font Awesome folder in README.md",
+      "bump version to 1.10.1"
+    ]
+  },
+  {
+    "ver": "1.11.0",
+    "items": [
+      "add the TreeView component (devinuxTreeView) for hierarchical data with expand/collapse, selection, icons, badges, checkboxes, disabled and lazy nodes",
+      "add an AJAX data source with remote root loading, lazy branches, per-node URL/fetcher/params, request cancellation, loading and error states, retry, caching and response mapping",
+      "add RTL support, keyboard/ARIA tree navigation, public getters/setters/factories/events and static create, remote, rtl and checkable helpers",
+      "add TreeView styles, explorer examples (local, checkboxes, AJAX and RTL), documentation section, live preview and landing page card",
+      "bump version to 1.11.0"
+    ]
+  },
+  {
+    "ver": "1.12.0",
+    "items": [
+      "add the DockManager component (devinuxDockManager) around the Dock docking framework",
+      "support dockable tool panels on every edge, a tabbed document workspace, splitter resizing, drag & drop docking with overlay guides, floating windows, auto-hide rails and layout persistence",
+      "enforce that every panel is a devinuxPage instance; raw panel content is wrapped into a portal devinuxPage automatically and panel titles/icons fall back to the page",
+      "add RTL/LTR direction handling, light/dark/auto themes, theme/direction/layout APIs and layout save/restore/reset",
+      "port the Dock framework as internal TypeScript modules under src/controls/dock (core, layout, ui, interaction) and compile its styles into default.css",
+      "add DockManager explorer examples, documentation section, live preview and landing page card",
+      "bump version to 1.12.0"
+    ]
+  },
+  {
+    "ver": "1.13.0",
+    "items": [
+      "add the DatePicker component (devinuxDatePicker) with full Persian (Solar Hijri) calendar support",
+      "implement the Jalali conversion algorithm (jalaali-js compatible, truncating div/mod) with exact leap-year handling and round-trip verified across years",
+      "support Persian month names, Saturday-first weeks, Persian digits, RTL layout and a switchable Gregorian mode",
+      "add month/year selects and arrow navigation, today and clear actions, min/max ranges, disabled/readonly states and open/close/select/change events",
+      "export conversion helpers (toJalaliDate, jalaliToDate, isLeapJalali, jalaliMonthLength, persianDigits, isValidJalaliDate)",
+      "add DatePicker explorer examples, documentation section, live preview and landing page card",
+      "add range selection (range/rangeSeparator/closeOnRangeComplete, value {start,end}, setRange/getRange/setRangeEnabled, onRangeSelect/onRangeChange) with hover preview and minDate/maxDate aliases",
+      "add an optional time picker (showTime) with hour/minute selects, HH:MM formatting, setTime(hour, minute, second) and an afterValueChange() hook; setValue/setRange/setTime are overridable in subclasses",
+      "position DatePicker and ComboBox dropdown panels as fixed overlays that reposition on scroll/resize and correct for transformed ancestors",
+      "bump version to 1.13.0"
+    ]
+  },
+  {
+    "ver": "1.14.0",
+    "items": [
+      "add an optional time picker (showTime) to DatePicker with hour/minute selects, HH:MM formatting, setTime(hour, minute, second) and an afterValueChange() hook; setValue/setRange/setTime overridable in subclasses",
+      "add accent theme system (data-accent): Blue, Emerald, Violet, Rose, Amber, Sky presets plus a custom color picker; applied site-wide on index, demo, docs, start, intro and dashboard",
+      "add accent switcher UI next to the dark/light theme toggle on every page; selection persisted in localStorage",
+      "add intro.html guided tour page (Why Devinux) with bilingual EN/FA content, RTL switch, feature tabs and component map"
+    ]
+  },
+  {
+    "ver": "1.14.1",
+    "items": [
+      "add the FileBrowser component (devinuxFileBrowser) - a Windows-Explorer-style file browser",
+      "toolbar with breadcrumb + back/forward/up/refresh and folder tree sidebar",
+      "AJAX lazy loading via custom `provider` with list/createFolder/createFile/rename/remove/move",
+      "insert file & drag & drop uploads with per-file progress bars, cancel, retry and error states",
+      "multi-select (ctrl/shift), checkbox mode, cut/copy/paste and move (drag & drop or API)",
+      "new folder / new file / rename / delete operations and double-click open",
+      "picker mode with Accept filtering and chosen-file result",
+      "custom file-type icon list (extension → Font Awesome icon + color + label)",
+      "component count 19; version 1.14.1"
+    ]
+  },
+  {
+    "ver": "1.14.2",
+    "items": [
+      "review and fix the FileBrowser: nested `children` entries are indexed recursively and lazy root folders load through `provider` or `url`",
+      "implement REST `url` requests (GET query or POST JSON with an `action` field) for list/createFolder/createFile/rename/remove/move/copy",
+      "add `copy()` with local recursive duplication, copy/cut/paste semantics and recursive delete cleanup",
+      "fix createFolder/createFile so an explicit `null` parent creates in the root, and fix grid refresh after move/delete at any folder",
+      "selection, shift-range and status counts now follow the visible sorted order; navigating clears selection and fires onSelect",
+      "add grid keyboard navigation (arrows, Home/End, Enter, F2, Delete, Ctrl+A, Escape) and refresh tree active state on navigate",
+      "abort stale lazy loads, replace stale children on refresh, and keep `onNavigate` firing after async folder loads",
+      "validate drag & drop uploads against accept/maxFileSize with error rows, fix retry validation and await uploads in `upload()`",
+      "fix FileBrowser styles: relative positioning for drop overlay/checkboxes, icon color on selection, hidden-safe panels, error text",
+      "REST url/copy docs, component reference rows, demo nested folders and README ContextMenu row; version 1.14.2"
+    ]
+  },
+  {
+    "ver": "1.15.0",
+    "items": [
+      "add the Panel component (devinuxPanel) - a div-like container with a fully custom scrollbar",
+      "support isVertical and isHorizontal axes with an `auto` mode that shows a bar only when its axis overflows",
+      "add autoHide with idle fade-out, smooth thumb animation with configurable duration and inline/outline appearances",
+      "add customizable size, gap, radius, colors, min thumb size, RTL mirroring and scrollTo/scrollBy/getScrollInfo APIs with scroll/edge/resize events",
+      "add Panel demo (five examples) and full documentation section with options, methods, events and usage",
+      "unify the docs tabs: every component now has Options, Methods (where available), Events and Usage with identical table styles; contextmenu and treeview gained Methods/Events tables",
+      "add a code formatter/highlighter with copy button to docs Usage blocks and fix the TabControl vertical scrollbar"
+    ]
+  },
+  {
+    "ver": "1.16.0",
+    "items": [
+      "add static from(target, option) to the base devinux class (inherited by every component) to upgrade an existing element by id, class, CSS selector, HTMLElement or d() wrapper into a component",
+      "from() preserves the source element id, extra classes and inline styles unless an explicit option overrides them; container components adopt existing children through absorbTarget()",
+      "devinuxPanel adopts the source element's children as panel content when no content option is given",
+      "add from() documentation (Panel usage and shared options), README section and a Panel demo example; version 1.16.0"
+    ]
+  },
+  {
+    "ver": "1.17.0",
+    "items": [
+      "add the _d() jQuery-style keyword returning the d DOM wrapper; it never patches globals or native prototypes",
+      "expand the d wrapper with jQuery-style traversal, manipulation, attribute/style, dimension, event and storage helpers (append, insertAfter, insertBefore, before, after, replaceWith, wrap, clone, find, children, parent, closest, siblings, on/off/one/trigger, css, width/height, offset and more)",
+      "store event bindings per element so on()/off() work across separate _d() wrapper instances; remove() cleans handlers and clone(true) copies them",
+      "document _d() in docs, README and the AI runtime guide, add a DOM helper demo entry, and bump version to 1.17.0"
+    ]
+  },
+  {
+    "ver": "1.18.0",
+    "items": [
+      "add devinuxColorChooser with minimal, medium and big presentations",
+      "add RGBA, RGB and HEX parsing, alpha range editing, presets, native color input and change metadata",
+      "portal the ColorChooser dropdown to document.body with fixed viewport positioning and scroll/resize repositioning",
+      "add ColorChooser Demo, Docs reference and runtime agent documentation entry; version 1.18.0"
+    ]
+  },
+  {
+    "ver": "1.19.0",
+    "items": [
+      "add devinuxPropertyInfo as an object property editor with auto-detected text, number, boolean checkbox, enum select and native input[type=color] editors",
+      "PropertyInfo renders one real <table> with a separate <tbody> per nested object (no nested tables), expandable/collapsible groups, colspan-cell padding, nestedPadding indentation and resizable RTL-aware Key/Value columns",
+      "PropertyInfo mapper(path, value, object, defaultEditor) customizes the editor type; setObject/getObject, setValue/getValue and refresh manage the edited object",
+      "rebuild devinuxColorChooser around nativePicker plus a shared tabbed studio (Color Palette 32 colors, Color Builder spectrum/hue/alpha/RGB, History last 32 colors in localStorage) with viewport-aware dropdown",
+      "ColorChooser adds setValue/getValue/getHex/getAlpha/setAlpha/open/close/toggle/isOpen/refresh/destroy, fixes leaked shared-dropdown listeners and removes legacy options/types/styles",
+      "sync docs.html PropertyInfo/ColorChooser sections and live previews in src/docs.ts, demo examples in src/demo.ts, README, devinux.runtime.agents.md and site metadata to version 1.19.0 with 22 components",
+      "introduce historical change records: add Agents/<version>.md files, record 1.19.0 release notes in Agents/1.19.0.md and document the changelog rule in AGENTS.md",
+      "rebuild and pack devinux-1.19.0.zip"
+    ]
+  },
+  {
+    "ver": "1.20.0",
+    "items": [
+      "base devinux class now extends the d DOM wrapper: every component instance is a wrapper over its rendered root (instanceof d, find/addClass/css/show/hide/get/toArray/length and _d(component) after render)",
+      "d gains the protected setElements(elements) sync helper and renames its private bindEvents() to bindEventTokens() so subclasses can keep protected bindEvents()",
+      "d.create(html) renamed to d.fromHtml(html) to avoid the static-side clash with the component static create(option) factories; 11 internal call sites updated",
+      "devinux.initialize() syncs the inherited wrapper with $element; devinuxPropertyInfo syncs it from render()",
+      "devinux.on/off keep the component event bus for on(event, fn) while the d selector/event-map signatures bind DOM listeners on the root; destroy() clears the inherited bindings",
+      "resolve name clashes without changing the documented component API: devinuxPanel.append overload, devinuxMenuBar.toggle(key)/devinuxTreeView.toggle(id) overloads, devinuxDockManager.on/off overloads, devinuxFileBrowser.remove(ids) overload plus deleteEntries(ids?)",
+      "rename the private devinuxFileBrowser.children field to childIndex because it clashed with the inherited d.children() method",
+      "document the inheritance in docs.html, README.md and devinux.runtime.agents.md and add a DOM helper demo group (component instanceof d)",
+      "bump version to 1.20.0, rebuild and pack devinux-1.20.0.zip"
+    ]
+  }
+]

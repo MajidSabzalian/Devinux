@@ -1,0 +1,505 @@
+/* ==========================================================================
+   Devinux UI Toolkit - shared site chrome
+   Loaded by index.html and demo.html after src/styles/default.css so the
+   site tokens override the library defaults (and win in dark mode).
+   Holds the design tokens, header, footer and base layout so both pages
+   stay visually identical.
+   ========================================================================== */
+
+:root {
+  /* Component tokens (override the low-specificity defaults in default.css) */
+  --color-primary: #0d6efd;
+  --color-secondary: #6c757d;
+  --color-success: #157a42;
+  --color-danger: #dc3545;
+  --color-warning: #f0ad00;
+  --color-info: #0b7285;
+  --color-light: #f3f6fc;
+  --color-dark: #1b2436;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-text: #1b2436;
+  --color-border: #e2e8f4;
+  --color-muted: #616d84;
+  --color-on-accent: #ffffff;
+  --color-primary-text: #0a58ca;
+
+  /* Page surfaces */
+  --bg: #f2f5fb;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fe;
+  --text: #1b2436;
+  --muted: #616d84;
+  --border: #e2e8f4;
+  --primary: #0d6efd;
+  --primary-soft: rgba(13, 110, 253, 0.1);
+  --accent-fg: #0a58ca;
+  --success-fg: #157a42;
+  --radius: 18px;
+  --shadow: 0 24px 60px -38px rgba(20, 34, 66, 0.45);
+  --transition: 180ms ease;
+  --font-family-sans: 'IRANSans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+[data-theme="dark"] {
+  --color-light: #1a2237;
+  --color-white: #151c2e;
+  --color-text: #e8edf8;
+  --color-border: #26314b;
+  --color-muted: #94a1bd;
+  --color-primary-text: #4dabf7;
+
+  --bg: #0b0f1a;
+  --surface: #131a2a;
+  --surface-soft: #182137;
+  --text: #e8edf8;
+  --muted: #94a1bd;
+  --border: #26314b;
+  --primary: #4dabf7;
+  --primary-soft: rgba(77, 171, 247, 0.14);
+  --accent-fg: #4dabf7;
+  --success-fg: #4ade80;
+  --shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   Accent themes (data-accent on <html>)
+   Each accent re-colors the primary tokens for both light and dark mode so
+   every component and page picks up the theme through the shared variables.
+   -------------------------------------------------------------------------- */
+
+[data-accent="emerald"] {
+  --color-primary: #0ca678;
+  --color-primary-text: #087f5b;
+  --primary: #0ca678;
+  --primary-soft: rgba(12, 166, 118, 0.12);
+  --accent-fg: #087f5b;
+}
+
+[data-accent="violet"] {
+  --color-primary: #7048e8;
+  --color-primary-text: #5f3dc4;
+  --primary: #7048e8;
+  --primary-soft: rgba(112, 72, 232, 0.12);
+  --accent-fg: #5f3dc4;
+}
+
+[data-accent="rose"] {
+  --color-primary: #e64980;
+  --color-primary-text: #c2255c;
+  --primary: #e64980;
+  --primary-soft: rgba(230, 73, 128, 0.12);
+  --accent-fg: #c2255c;
+}
+
+[data-accent="amber"] {
+  --color-primary: #e8590c;
+  --color-primary-text: #d9480f;
+  --primary: #e8590c;
+  --primary-soft: rgba(232, 89, 12, 0.12);
+  --accent-fg: #d9480f;
+}
+
+[data-accent="sky"] {
+  --color-primary: #0b7285;
+  --color-primary-text: #1098ad;
+  --primary: #0b7285;
+  --primary-soft: rgba(11, 114, 133, 0.12);
+  --accent-fg: #1098ad;
+}
+
+/* Dark-mode adjustments per accent */
+[data-theme="dark"][data-accent="emerald"] {
+  --color-primary: #38d9a9;
+  --color-primary-text: #38d9a9;
+  --primary: #38d9a9;
+  --primary-soft: rgba(56, 217, 169, 0.16);
+  --accent-fg: #38d9a9;
+}
+
+[data-theme="dark"][data-accent="violet"] {
+  --color-primary: #9775fa;
+  --color-primary-text: #9775fa;
+  --primary: #9775fa;
+  --primary-soft: rgba(151, 117, 250, 0.16);
+  --accent-fg: #9775fa;
+}
+
+[data-theme="dark"][data-accent="rose"] {
+  --color-primary: #f783ac;
+  --color-primary-text: #f783ac;
+  --primary: #f783ac;
+  --primary-soft: rgba(247, 131, 172, 0.16);
+  --accent-fg: #f783ac;
+}
+
+[data-theme="dark"][data-accent="amber"] {
+  --color-primary: #ffa94d;
+  --color-primary-text: #ffa94d;
+  --primary: #ffa94d;
+  --primary-soft: rgba(255, 169, 77, 0.16);
+  --accent-fg: #ffa94d;
+}
+
+[data-theme="dark"][data-accent="sky"] {
+  --color-primary: #3bc9db;
+  --color-primary-text: #3bc9db;
+  --primary: #3bc9db;
+  --primary-soft: rgba(59, 201, 219, 0.16);
+  --accent-fg: #3bc9db;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+kbd,
+pre {
+  font-family: Consolas, Monaco, monospace;
+}
+
+.container {
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary), #6f5cff);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 10px 20px -10px rgba(13, 110, 253, 0.8);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 9px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.site-nav a:hover {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+.site-nav a.active {
+  color: var(--accent-fg);
+  background: var(--primary-soft);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Shared typography helpers
+   -------------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-fg);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--primary-soft);
+  color: var(--accent-fg);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 26px 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive chrome
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .container {
+    width: min(100% - 24px, 1240px);
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .site-nav a {
+    white-space: nowrap;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Theme switcher (accent picker next to the dark/light toggle)
+   -------------------------------------------------------------------------- */
+.accent-switcher {
+  position: relative;
+  display: inline-flex;
+}
+
+.accent-toggle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.accent-toggle:hover {
+  border-color: var(--primary);
+}
+
+.accent-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 170px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.accent-switcher.is-open .accent-menu {
+  display: flex;
+}
+
+.accent-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px 9px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.accent-option:hover {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+.accent-option.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.accent-swatch {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.accent-swatch[data-accent="blue"] { background: #0d6efd; }
+.accent-swatch[data-accent="emerald"] { background: #0ca678; }
+.accent-swatch[data-accent="violet"] { background: #7048e8; }
+.accent-swatch[data-accent="rose"] { background: #e64980; }
+.accent-swatch[data-accent="amber"] { background: #e8590c; }
+.accent-swatch[data-accent="sky"] { background: #0b7285; }
+
+.accent-check {
+  margin-inline-start: auto;
+  color: var(--primary);
+  font-size: 0.72rem;
+  visibility: hidden;
+}
+
+.accent-option.is-active .accent-check {
+  visibility: visible;
+}
+
+/* Custom accent color picker */
+.accent-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.accent-custom input[type="color"] {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}

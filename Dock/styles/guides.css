@@ -1,0 +1,122 @@
+/* ------------------------------------------------------------------------- */
+/* Docking guides                                                            */
+/* ------------------------------------------------------------------------- */
+
+.dock-guide-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dock-guide-group {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+.dock-guide-zone {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--dock-guide);
+  background: transparent;
+  opacity: 0.5;
+  transition: background-color 90ms var(--dock-anim-ease), border-color 90ms var(--dock-anim-ease),
+    opacity 90ms var(--dock-anim-ease);
+}
+
+.dock-guide-zone--center {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--dock-guide) 45%, transparent);
+}
+
+.dock-guide-zone.is-selected {
+  background: var(--dock-guide-fill);
+  border-color: var(--dock-guide-border);
+  border-style: solid;
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dock-guide) 25%, transparent);
+}
+
+.dock-guide-zone.is-selected .dock-icon {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+
+/* Outer container targets -------------------------------------------------- */
+
+.dock-guide-edges {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 120ms var(--dock-anim-ease);
+}
+
+.dock-guide-edges.is-dimmed {
+  opacity: 0.35;
+}
+
+.dock-guide-edge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px;
+  color: var(--dock-guide);
+  background: var(--dock-guide-edge-fill);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  transition: background-color 90ms var(--dock-anim-ease), border-color 90ms var(--dock-anim-ease),
+    opacity 90ms var(--dock-anim-ease);
+}
+
+.dock-guide-edge--top,
+.dock-guide-edge--bottom {
+  min-height: 26px;
+}
+
+.dock-guide-edge--left,
+.dock-guide-edge--right {
+  min-width: 26px;
+  flex-direction: column;
+  writing-mode: vertical-rl;
+}
+
+.dock-guide-edge--left {
+  transform: rotate(180deg);
+}
+
+.dock-guide-edge.is-selected {
+  background: var(--dock-guide-fill);
+  border-color: var(--dock-guide-border);
+  opacity: 1;
+}
+
+.dock-guide-edges.is-active .dock-guide-edge:not(.is-selected) {
+  opacity: 0.5;
+}
+
+/* Tab insertion caret ------------------------------------------------------ */
+
+.dock-guide-tabinsert {
+  position: absolute;
+  z-index: 3;
+  width: 2px;
+  min-height: 22px;
+  border-radius: 1px;
+  background: var(--dock-guide);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dock-guide) 30%, transparent),
+    0 0 8px color-mix(in srgb, var(--dock-guide) 45%, transparent);
+  pointer-events: none;
+}

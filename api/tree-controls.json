@@ -1,0 +1,17 @@
+[
+  {
+    "id": "button",
+    "text": "devinuxButton.ts",
+    "icon": "file-code"
+  },
+  {
+    "id": "treeview",
+    "text": "devinuxTreeView.ts",
+    "icon": "file-code"
+  },
+  {
+    "id": "gridview",
+    "text": "devinuxGridView.ts",
+    "icon": "file-code"
+  }
+]

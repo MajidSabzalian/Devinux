@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Devinux Toolkits - component states and variants displayed in Page modal windows">
+  <title>Devinux Toolkits - Component Modals</title>
+  <link rel="stylesheet" href="src/styles/faw/css/all.min.css">
+  <link rel="stylesheet" href="src/styles/default.css">
+  <link rel="stylesheet" href="src/styles/site.css">
+  <link rel="stylesheet" href="src/styles/demo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">D</span>
+        Devinux
+      </a>
+
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#components">Components</a>
+        <a href="demo.html" class="active">Demos</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="intro.html">Introducing Toolkits</a>
+        <a href="docs.html">Docs</a>
+        <a href="start.html">Get started</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-labelledby="themeText" aria-pressed="false" title="Toggle color theme">
+        <i class="fa fa-moon" id="themeIcon" aria-hidden="true"></i>
+        <span id="themeText">Dark</span>
+      </button>
+
+      <div class="accent-switcher" id="accentSwitcher">
+        <button class="accent-toggle" id="accentToggle" type="button" title="Accent theme" aria-haspopup="true" aria-expanded="false">
+          <i class="fa fa-droplet" aria-hidden="true"></i>
+        </button>
+        <div class="accent-menu" role="menu">
+          <button class="accent-option is-active" type="button" role="menuitem" data-accent="blue"><span class="accent-swatch" data-accent="blue"></span><span>Blue</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="emerald"><span class="accent-swatch" data-accent="emerald"></span><span>Emerald</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="violet"><span class="accent-swatch" data-accent="violet"></span><span>Violet</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="rose"><span class="accent-swatch" data-accent="rose"></span><span>Rose</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="amber"><span class="accent-swatch" data-accent="amber"></span><span>Amber</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="sky"><span class="accent-swatch" data-accent="sky"></span><span>Sky</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <label class="accent-custom"><input type="color" id="accentCustom" value="#0d6efd"><span>Custom</span></label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-intro">
+        <span class="eyebrow">Interactive Page modal gallery</span>
+        <h1>Component Modals</h1>
+        <p>Pick a component from the sidebar to open its variants, states and RTL examples inside a Devinux Page modal.</p>
+      </section>
+
+      <section class="demo-gallery" aria-live="polite">
+        <div class="gallery-toolbar">
+          <div>
+            <span class="eyebrow">Component gallery</span>
+            <p class="gallery-hint">Select a card to open its interactive examples.</p>
+          </div>
+          <div class="gallery-tools">
+            <span class="pill" id="componentCount">22 controls</span>
+            <label class="search">
+              <i class="fa fa-magnifying-glass" aria-hidden="true"></i>
+              <input id="componentSearch" type="search" placeholder="Search components" autocomplete="off" aria-label="Search components">
+            </label>
+          </div>
+        </div>
+        <div class="component-grid" id="componentNav" aria-label="Components"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Devinux UI Toolkit. Built with TypeScript.</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#components">Components</a></li>
+        <li><a href="demo.html">Demos</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="intro.html">Introducing Toolkits</a></li>
+        <li><a href="start.html">Get started</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+
+    function syncThemeButton() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeIcon.className = dark ? 'fa fa-sun' : 'fa fa-moon';
+      themeText.textContent = dark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncThemeButton();
+    });
+
+    syncThemeButton();
+
+    // Accent theme switcher
+    const accentSwitcher = document.getElementById('accentSwitcher');
+    const accentToggle = document.getElementById('accentToggle');
+    const accentOptions = accentSwitcher.querySelectorAll('.accent-option');
+    const accentCustom = document.getElementById('accentCustom');
+
+    function hexToRgb(hex) {
+      const value = hex.replace('#', '');
+      const full = value.length === 3 ? value.split('').map(ch => ch + ch).join('') : value;
+      const num = parseInt(full, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function applyAccent(name, hex) {
+      if (name === 'custom' && hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--color-primary', hex);
+        rootStyle.setProperty('--primary', hex);
+        rootStyle.setProperty('--accent-fg', hex);
+        rootStyle.setProperty('--color-primary-text', hex);
+        rootStyle.setProperty('--primary-soft', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.12)');
+        document.documentElement.removeAttribute('data-accent');
+        localStorage.setItem('accent', 'custom');
+        localStorage.setItem('accent-custom', hex);
+      } else {
+        document.documentElement.style.removeProperty('--color-primary');
+        document.documentElement.style.removeProperty('--primary');
+        document.documentElement.style.removeProperty('--accent-fg');
+        document.documentElement.style.removeProperty('--color-primary-text');
+        document.documentElement.style.removeProperty('--primary-soft');
+        document.documentElement.setAttribute('data-accent', name);
+        localStorage.setItem('accent', name);
+        localStorage.removeItem('accent-custom');
+      }
+      accentOptions.forEach(option => option.classList.toggle('is-active', option.dataset.accent === name));
+      accentCustom.value = name === 'custom' ? hex : (accentCustom.value);
+    }
+
+    function initAccent() {
+      const saved = localStorage.getItem('accent') || 'blue';
+      const custom = localStorage.getItem('accent-custom');
+      if (saved === 'custom' && custom) {
+        applyAccent('custom', custom);
+      } else {
+        applyAccent(saved);
+      }
+    }
+
+    accentToggle.addEventListener('click', () => {
+      const open = accentSwitcher.classList.toggle('is-open');
+      accentToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', event => {
+      if (!accentSwitcher.contains(event.target)) {
+        accentSwitcher.classList.remove('is-open');
+        accentToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    accentOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        applyAccent(option.dataset.accent);
+        accentSwitcher.classList.remove('is-open');
+      });
+    });
+
+    accentCustom.addEventListener('input', () => applyAccent('custom', accentCustom.value));
+
+    initAccent();
+  </script>
+  <script type="module" src="dist/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "default-scss",
+    "text": "default.scss",
+    "icon": "file-code"
+  },
+  {
+    "id": "default-css",
+    "text": "default.css",
+    "icon": "file-code"
+  }
+]

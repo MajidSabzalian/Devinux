@@ -1,0 +1,21 @@
+[
+  {
+    "id": "controls",
+    "text": "controls",
+    "icon": "folder",
+    "lazy": true,
+    "url": "/api/tree-controls.json"
+  },
+  {
+    "id": "styles",
+    "text": "styles",
+    "icon": "folder",
+    "lazy": true,
+    "url": "/api/tree-styles.json"
+  },
+  {
+    "id": "demo",
+    "text": "demo.ts",
+    "icon": "file-code"
+  }
+]

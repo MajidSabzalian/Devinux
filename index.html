@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Devinux Toolkits - typed UI toolkits for modern web applications">
+  <title>Devinux Toolkits - Home</title>
+  <link rel="stylesheet" href="src/styles/faw/css/all.min.css">
+  <link rel="stylesheet" href="src/styles/default.css">
+  <link rel="stylesheet" href="src/styles/site.css">
+  <link rel="stylesheet" href="src/styles/index.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">D</span>
+        Devinux
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="#components">Components</a>
+        <a href="demo.html">Demos</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="intro.html">Introducing Toolkits</a>
+        <a href="docs.html">Docs</a>
+        <a href="start.html">Get started</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-labelledby="themeText" aria-pressed="false" title="Toggle color theme">
+        <i class="fa fa-moon" id="themeIcon" aria-hidden="true"></i>
+        <span id="themeText">Dark</span>
+      </button>
+
+      <div class="accent-switcher" id="accentSwitcher">
+        <button class="accent-toggle" id="accentToggle" type="button" title="Accent theme" aria-haspopup="true" aria-expanded="false">
+          <i class="fa fa-droplet" aria-hidden="true"></i>
+        </button>
+        <div class="accent-menu" role="menu">
+          <button class="accent-option is-active" type="button" role="menuitem" data-accent="blue"><span class="accent-swatch" data-accent="blue"></span><span>Blue</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="emerald"><span class="accent-swatch" data-accent="emerald"></span><span>Emerald</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="violet"><span class="accent-swatch" data-accent="violet"></span><span>Violet</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="rose"><span class="accent-swatch" data-accent="rose"></span><span>Rose</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="amber"><span class="accent-swatch" data-accent="amber"></span><span>Amber</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <button class="accent-option" type="button" role="menuitem" data-accent="sky"><span class="accent-swatch" data-accent="sky"></span><span>Sky</span><i class="fa fa-check accent-check" aria-hidden="true"></i></button>
+          <label class="accent-custom"><input type="color" id="accentCustom" value="#0d6efd"><span>Custom</span></label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Devinux Toolkits · TypeScript · RTL native</span>
+          <h1>Build polished interfaces with Devinux Toolkits.</h1>
+          <p class="hero-lead">Devinux Toolkits is a collection of typed UI components and utilities for dashboards, enterprise apps and responsive web products. Shared design tokens, accessible states and Persian-aware inputs are ready to use.</p>
+
+          <div class="hero-actions">
+            <a class="devinux-button devinux-button--primary devinux-button--md" href="demo.html">
+              <span class="devinux-button__label">Open the Explorer</span>
+              <i class="fa fa-arrow-right devinux-button__icon devinux-button__icon--end" aria-hidden="true"></i>
+            </a>
+            <a class="devinux-button devinux-button--outline devinux-button--md" href="start.html">
+              <i class="fa fa-download devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+              <span class="devinux-button__label">Get started</span>
+            </a>
+            <a class="devinux-button devinux-button--ghost devinux-button--md" href="dashboard.html">
+              <i class="fa fa-chart-line devinux-button__icon devinux-button__icon--start" aria-hidden="true"></i>
+              <span class="devinux-button__label">Live dashboard demo</span>
+            </a>
+          </div>
+
+          <ul class="hero-meta">
+          <li><i class="fa fa-circle-check" aria-hidden="true"></i> 22 components ready</li>
+            <li><i class="fa fa-circle-check" aria-hidden="true"></i> Dark &amp; light themes</li>
+            <li><i class="fa fa-circle-check" aria-hidden="true"></i> RTL first</li>
+            <li><i class="fa fa-circle-check" aria-hidden="true"></i> Full TypeScript types</li>
+          </ul>
+        </div>
+
+        <div class="showcase" aria-label="Static component preview">
+          <div class="showcase-head">
+            <span class="showcase-status"><span class="showcase-dot"></span> Live components</span>
+            <span class="pill">v1.20.0</span>
+          </div>
+
+          <div class="showcase-body">
+            <div class="showcase-block">
+              <span class="showcase-label">Text input</span>
+              <input class="devinux-textbox devinux-textbox--email devinux-textbox--md" type="email" placeholder="you@example.com" aria-label="Email address">
+            </div>
+
+            <div class="showcase-block">
+              <span class="showcase-label">Selection</span>
+              <div class="showcase-row">
+                <div class="devinux-checkbox devinux-checkbox--checked">
+                  <input class="devinux-checkbox__input devinux-checkbox__input--checked" type="checkbox" id="showcase-updates" checked>
+                  <label class="devinux-checkbox__label" for="showcase-updates">
+                    <span class="devinux-checkbox__box" aria-hidden="true"></span>
+                    <span class="devinux-checkbox__text">Product updates</span>
+                  </label>
+                </div>
+                <div class="devinux-radiobox devinux-radiobox--checked">
+                  <input class="devinux-radiobox__input devinux-radiobox__input--checked" type="radio" name="showcase-plan" id="showcase-pro" checked>
+                  <label class="devinux-radiobox__label" for="showcase-pro">
+                    <span class="devinux-radiobox__circle" aria-hidden="true"></span>
+                    <span class="devinux-radiobox__text">Pro plan</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-block">
+              <span class="showcase-label">Dropdown</span>
+              <select class="devinux-combobox devinux-combobox--md" aria-label="Region">
+                <option>Middle East</option>
+                <option>Europe</option>
+                <option>Asia Pacific</option>
+              </select>
+            </div>
+
+            <div class="showcase-block">
+              <span class="showcase-label">Actions</span>
+              <div class="showcase-row">
+                <button class="devinux-button devinux-button--primary devinux-button--sm" type="button">Save</button>
+                <button class="devinux-button devinux-button--ghost devinux-button--sm" type="button">Cancel</button>
+                <button class="devinux-button devinux-button--danger devinux-button--sm devinux-button--disabled" type="button" disabled aria-disabled="true">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="showcase-note">Static preview — open the explorer for live states.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><b>22</b><span>Components available</span></div>
+        <div class="stat"><b>5</b><span>Categories covered</span></div>
+        <div class="stat"><b>300+</b><span>Components on the roadmap</span></div>
+        <div class="stat"><b>100%</b><span>TypeScript with typed options</span></div>
+      </div>
+
+      <section id="components" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Available today</span>
+            <h2>Twenty-two components, production ready</h2>
+            <p>Every card opens the interactive explorer with that component preselected.</p>
+          </div>
+          <a class="section-link" href="demo.html">Open explorer <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="available-grid">
+          <a class="available-card" href="demo.html#button">
+            <span class="available-card__icon"><i class="fa fa-hand-pointer" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>Button</strong><span class="pill">Actions</span></span>
+              <span class="available-card__desc">Variants, sizes, icons, loading and link rendering.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#datepicker">
+            <span class="available-card__icon"><i class="fa fa-calendar-days" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>DatePicker</strong><span class="pill">Input</span></span>
+              <span class="available-card__desc">Persian (Solar Hijri) calendar picker with Gregorian mode, ranges, today and clear.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#filebrowser">
+            <span class="available-card__icon"><i class="fa fa-folder-tree" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>FileBrowser</strong><span class="pill">Data</span></span>
+              <span class="available-card__desc">Explorer-style file browser with lazy loading, drag &amp; drop uploads and multi-select.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#textbox">
+            <span class="available-card__icon"><i class="fa fa-keyboard" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>TextBox</strong><span class="pill">Text Input</span></span>
+              <span class="available-card__desc">Text, email, password, number, tel, url and search types.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#checkbox">
+            <span class="available-card__icon"><i class="fa fa-square-check" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>CheckBox</strong><span class="pill">Selection</span></span>
+              <span class="available-card__desc">Checked, indeterminate, disabled and RTL states.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#radiobox">
+            <span class="available-card__icon"><i class="fa fa-circle-dot" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>RadioBox</strong><span class="pill">Selection</span></span>
+              <span class="available-card__desc">Native radio grouping with focus and keyboard support.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#checkboxlist">
+            <span class="available-card__icon"><i class="fa fa-list-check" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>CheckBoxList</strong><span class="pill">Selection</span></span>
+              <span class="available-card__desc">Multi-select list with inline and per-item disabled states.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#listbox">
+            <span class="available-card__icon"><i class="fa fa-rectangle-list" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>ListBox</strong><span class="pill">Selection</span></span>
+              <span class="available-card__desc">Single or multi select list with filtering, an AJAX data source, checkboxes and pagination.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#radioboxlist">
+            <span class="available-card__icon"><i class="fa fa-list-ul" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>RadioBoxList</strong><span class="pill">Selection</span></span>
+              <span class="available-card__desc">Single-choice list with a shared group name.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#combobox">
+            <span class="available-card__icon"><i class="fa fa-caret-down" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>ComboBox</strong><span class="pill">Dropdown</span></span>
+              <span class="available-card__desc">Combobox with local search, AJAX loading, pagination and RTL support.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#colorchooser">
+            <span class="available-card__icon"><i class="fa fa-palette" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>ColorChooser</strong><span class="pill">Input</span></span>
+              <span class="available-card__desc">Simple and full color displays with native picker and a palette, builder and history studio.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#page">
+            <span class="available-card__icon"><i class="fa fa-window-restore" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>Page</strong><span class="pill">Layout</span></span>
+              <span class="available-card__desc">Inline or modal page with window controls, configurable size and footer buttons.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#panel">
+            <span class="available-card__icon"><i class="fa fa-scroll" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>Panel</strong><span class="pill">Layout</span></span>
+              <span class="available-card__desc">Scroll container with custom scrollbar, overflow detection, auto-hide and inline/outline styles.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#propertyinfo">
+            <span class="available-card__icon"><i class="fa fa-circle-info" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>PropertyInfo</strong><span class="pill">Data</span></span>
+              <span class="available-card__desc">Object property editor with nested groups, resizable columns and type-aware editors.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#tabcontrol">
+            <span class="available-card__icon"><i class="fa fa-table-columns" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>TabControl</strong><span class="pill">Navigation</span></span>
+              <span class="available-card__desc">Tabs whose panels are Pages, with lazy loading, keyboard navigation and RTL.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#menubar">
+            <span class="available-card__icon"><i class="fa fa-bars" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>MenuBar</strong><span class="pill">Navigation</span></span>
+              <span class="available-card__desc">Windows Forms style menu strip with icons, descriptions, shortcuts, separators and nested menus.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#contextmenu">
+            <span class="available-card__icon"><i class="fa fa-list" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>ContextMenu</strong><span class="pill">Navigation</span></span>
+              <span class="available-card__desc">Right-click menu with icons, separators, disabled items, submenus and RTL.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#notifycenter">
+            <span class="available-card__icon"><i class="fa fa-bell" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>NotifyCenter</strong><span class="pill">Feedback</span></span>
+              <span class="available-card__desc">Single hub for toasts and alerts with placement anchors, types, icons, progress, timing and RTL.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#slider">
+            <span class="available-card__icon"><i class="fa fa-images" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>Slider</strong><span class="pill">Media</span></span>
+              <span class="available-card__desc">Item slider with four directions, bullets, autoplay, hover pause and a timer bar.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#gridview">
+            <span class="available-card__icon"><i class="fa fa-table" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>GridView</strong><span class="pill">Data</span></span>
+              <span class="available-card__desc">Data grid with grouping, sorting, filtering, tree view, paging and AJAX.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#dockmanager">
+            <span class="available-card__icon"><i class="fa fa-grip" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>DockManager</strong><span class="pill">Layout</span></span>
+              <span class="available-card__desc">Dockable tool panels, a tabbed document workspace and layout persistence - every panel is a Page.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+
+          <a class="available-card" href="demo.html#treeview">
+            <span class="available-card__icon"><i class="fa fa-sitemap" aria-hidden="true"></i></span>
+            <span class="available-card__body">
+              <span class="available-card__row"><strong>TreeView</strong><span class="pill">Navigation</span></span>
+              <span class="available-card__desc">Hierarchical tree with selection, checkboxes, keyboard navigation and AJAX/lazy loading.</span>
+            </span>
+            <i class="fa fa-arrow-up-right-from-square available-card__go" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Roadmap</span>
+            <h2>The rest of the toolkit</h2>
+            <p>Planned families follow the same option-class and render pattern as the shipped components.</p>
+          </div>
+          <span class="pill">~300 components planned</span>
+        </div>
+
+        <div class="roadmap">
+          <div class="roadmap-group">
+            <h3>Foundation</h3>
+            <div class="roadmap-grid">
+              <article class="roadmap-card">
+                <h4>Typography <span class="badge badge--planned">Planned</span></h4>
+                <p>Heading, Paragraph, Text, Label, Caption, CodeBlock, Blockquote, Link, TruncatedText.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">13 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Colors &amp; Themes <span class="badge badge--planned">Planned</span></h4>
+                <p>ColorPalette, ColorPicker, ThemeSwitcher, ThemeBuilder, CSSVariablesManager.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">11 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Icons &amp; Media <span class="badge badge--planned">Planned</span></h4>
+                <p>Icon, Avatar, Image, VideoPlayer, ImageEditor, QRCode, Barcode.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">19 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Layout <span class="badge badge--planned">Planned</span></h4>
+                <p>Container, Grid, Flex, Stack, SplitPane, ResizablePanel, ScrollArea, Portal.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">21 components</span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="roadmap-group">
+            <h3>Buttons &amp; Forms</h3>
+            <div class="roadmap-grid">
+              <article class="roadmap-card roadmap-card--available">
+                <h4>Buttons <span class="badge badge--live">1 live</span></h4>
+                <p>Button is ready. IconButton, SplitButton, ToggleButton and ButtonGroup are planned.</p>
+                <div class="roadmap-card__meta">
+                  <span class="roadmap-card__count">1 of 20 ready</span>
+                  <a class="roadmap-card__link" href="demo.html#button">Open demo</a>
+                </div>
+              </article>
+              <article class="roadmap-card roadmap-card--available">
+                <h4>Basic Inputs <span class="badge badge--live">1 live</span></h4>
+                <p>TextBox is ready. Textarea, FileInput and ColorInput are planned.</p>
+                <div class="roadmap-card__meta">
+                  <span class="roadmap-card__count">1 of 12 ready</span>
+                  <a class="roadmap-card__link" href="demo.html#textbox">Open demo</a>
+                </div>
+              </article>
+              <article class="roadmap-card roadmap-card--available">
+                <h4>Selection Inputs <span class="badge badge--live">5 live</span></h4>
+                <p>CheckBox, RadioBox, CheckBoxList, RadioBoxList and ComboBox are ready. Switch and MultiSelect are planned.</p>
+                <div class="roadmap-card__meta">
+                  <span class="roadmap-card__count">5 of 18 ready</span>
+                  <a class="roadmap-card__link" href="demo.html#checkbox">Open demo</a>
+                </div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Advanced Inputs <span class="badge badge--planned">Planned</span></h4>
+                <p>OTPInput, RatingInput, CurrencyInput, PhoneNumberInput, SignaturePad, EmojiPicker.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">21 components</span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="roadmap-group">
+            <h3>Data Display</h3>
+            <div class="roadmap-grid">
+              <article class="roadmap-card">
+                <h4>Tables <span class="badge badge--planned">Planned</span></h4>
+                <p>DataTable, VirtualTable, TreeTable, PivotTable, EditableTable, SortableTable.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">22 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Lists <span class="badge badge--planned">Planned</span></h4>
+                <p>List, TreeView, VirtualList, InfiniteList, DraggableList, GroupedList.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">19 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Cards <span class="badge badge--planned">Planned</span></h4>
+                <p>Card, StatCard, ProfileCard, ProductCard, PricingCard, FlipCard, ImageCard.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">19 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Indicators <span class="badge badge--planned">Planned</span></h4>
+                <p>Badge, ProgressBar, ProgressCircle, Rating, TrendIndicator, StatusIndicator.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">19 components</span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="roadmap-group">
+            <h3>Navigation &amp; Feedback</h3>
+            <div class="roadmap-grid">
+              <article class="roadmap-card">
+                <h4>Navigation <span class="badge badge--planned">Planned</span></h4>
+                <p>Navbar, Sidebar, MegaMenu, Breadcrumb, Pagination, Tabs, CommandMenu.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">27 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Feedback <span class="badge badge--planned">Planned</span></h4>
+                <p>Alert, Toast, Modal, Dialog, Drawer, Popover, Tooltip, Skeleton.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">29 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Overlays <span class="badge badge--planned">Planned</span></h4>
+                <p>ModalManager, NestedModal, SideDrawer, Spotlight, GuidedTour, Lightbox.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">19 components</span></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="roadmap-group">
+            <h3>Advanced &amp; Enterprise</h3>
+            <div class="roadmap-grid">
+              <article class="roadmap-card">
+                <h4>Charts <span class="badge badge--planned">Planned</span></h4>
+                <p>LineChart, BarChart, PieChart, GaugeChart, Heatmap, GanttChart, NetworkGraph.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">35 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Editors <span class="badge badge--planned">Planned</span></h4>
+                <p>RichTextEditor, CodeEditor, JSONEditor, MarkdownEditor, SQLDiffEditor.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">28 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>File Management <span class="badge badge--planned">Planned</span></h4>
+                <p>FileUpload, FileManager, FileExplorer, DragDropUpload, ChunkedUpload.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">31 components</span></div>
+              </article>
+              <article class="roadmap-card">
+                <h4>Enterprise <span class="badge badge--planned">Planned</span></h4>
+                <p>WorkflowDesigner, DashboardBuilder, FormBuilder, KanbanBoard, OrganizationChart.</p>
+                <div class="roadmap-card__meta"><span class="roadmap-card__count">40+ components</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="docs" class="section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Documentation</span>
+            <h2>Build and use it locally</h2>
+            <p>Compile the TypeScript sources and the SCSS once, then import the compiled modules.</p>
+          </div>
+          <a class="section-link" href="start.html">Download &amp; setup <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="docs-grid">
+          <article class="doc-card">
+            <div class="doc-card__head"><i class="fa fa-terminal" aria-hidden="true"></i> Install &amp; build</div>
+            <div class="doc-card__body">
+              <ol class="steps">
+                <li><span class="step-num">1</span><span>Install the toolchain with <code>npm install</code>.</span></li>
+                <li><span class="step-num">2</span><span>Compile TypeScript and SCSS with <code>npm run build</code>.</span></li>
+                <li><span class="step-num">3</span><span>Open <code>demo.html</code> to browse every component.</span></li>
+              </ol>
+              <pre class="code-block"><code>npm install
+npm run build</code></pre>
+            </div>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-card__head"><i class="fa fa-code" aria-hidden="true"></i> Minimal usage</div>
+            <div class="doc-card__body">
+              <pre class="code-block"><code>import { devinuxButton } from './dist/controls/devinuxButton.js';
+
+const save = devinuxButton.primary({
+  label: 'Save changes',
+  icon: 'check'
+});
+
+document.body.appendChild(save.render().get(0)!);</code></pre>
+              <p class="doc-note">Options are plain classes with defaults, so partial objects are enough.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div>
+          <span class="eyebrow">Try it</span>
+          <h2>See every state in the explorer.</h2>
+          <p>Variants, sizes, RTL, disabled, loading and live output — one component at a time. Then see them working together in the RTL CRM dashboard demo.</p>
+        </div>
+        <a class="devinux-button devinux-button--primary devinux-button--lg" href="demo.html">
+          <span class="devinux-button__label">Launch demos</span>
+          <i class="fa fa-arrow-right devinux-button__icon devinux-button__icon--end" aria-hidden="true"></i>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Devinux UI Toolkit. Built with TypeScript.</span>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="demo.html">Demos</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="intro.html">Introducing Toolkits</a></li>
+        <li><a href="start.html">Get started</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    root.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
+
+    function syncThemeButton() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeIcon.className = dark ? 'fa fa-sun' : 'fa fa-moon';
+      themeText.textContent = dark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncThemeButton();
+    });
+
+    syncThemeButton();
+
+    // Accent theme switcher
+    const accentSwitcher = document.getElementById('accentSwitcher');
+    const accentToggle = document.getElementById('accentToggle');
+    const accentOptions = accentSwitcher.querySelectorAll('.accent-option');
+    const accentCustom = document.getElementById('accentCustom');
+
+    function hexToRgb(hex) {
+      const value = hex.replace('#', '');
+      const full = value.length === 3 ? value.split('').map(ch => ch + ch).join('') : value;
+      const num = parseInt(full, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function applyAccent(name, hex) {
+      if (name === 'custom' && hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--color-primary', hex);
+        rootStyle.setProperty('--primary', hex);
+        rootStyle.setProperty('--accent-fg', hex);
+        rootStyle.setProperty('--color-primary-text', hex);
+        rootStyle.setProperty('--primary-soft', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.12)');
+        document.documentElement.removeAttribute('data-accent');
+        localStorage.setItem('accent', 'custom');
+        localStorage.setItem('accent-custom', hex);
+      } else {
+        document.documentElement.style.removeProperty('--color-primary');
+        document.documentElement.style.removeProperty('--primary');
+        document.documentElement.style.removeProperty('--accent-fg');
+        document.documentElement.style.removeProperty('--color-primary-text');
+        document.documentElement.style.removeProperty('--primary-soft');
+        document.documentElement.setAttribute('data-accent', name);
+        localStorage.setItem('accent', name);
+        localStorage.removeItem('accent-custom');
+      }
+      accentOptions.forEach(option => option.classList.toggle('is-active', option.dataset.accent === name));
+      accentCustom.value = name === 'custom' ? hex : (accentCustom.value);
+    }
+
+    function initAccent() {
+      const saved = localStorage.getItem('accent') || 'blue';
+      const custom = localStorage.getItem('accent-custom');
+      if (saved === 'custom' && custom) {
+        applyAccent('custom', custom);
+      } else {
+        applyAccent(saved);
+      }
+    }
+
+    accentToggle.addEventListener('click', () => {
+      const open = accentSwitcher.classList.toggle('is-open');
+      accentToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', event => {
+      if (!accentSwitcher.contains(event.target)) {
+        accentSwitcher.classList.remove('is-open');
+        accentToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    accentOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        applyAccent(option.dataset.accent);
+        accentSwitcher.classList.remove('is-open');
+      });
+    });
+
+    accentCustom.addEventListener('input', () => applyAccent('custom', accentCustom.value));
+
+    initAccent();
+  </script>
+</body>
+</html>
