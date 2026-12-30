@@ -1,6 +1,6 @@
 /* ==========================================================================
    Devinux UI Toolkit - shared site chrome
-   Loaded by index.html and demo.html after src/styles/default.css so the
+   Loaded by site/index.html and site/demo.html after src/styles/default.css so the
    site tokens override the library defaults (and win in dark mode).
    Holds the design tokens, header, footer and base layout so both pages
    stay visually identical.

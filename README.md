@@ -6,14 +6,15 @@ TypeScript class that renders plain DOM — no framework, no runtime dependencie
 Every component class extends the `d` DOM wrapper (`devinux extends d`), so a rendered
 component is itself a jQuery-style wrapper over its root element.
 
-- Version: **1.20.0**
+- Version: **1.20.1**
+- License: **MIT** (free and open source for everyone)
 - Output: native ES modules (`ES2022`) + `.d.ts` declarations
 - Styles: one compiled stylesheet with light, dark and RTL support
 
 ## Contents
 
 ```
-devinux-1.20.0/
+devinux-1.20.1/
 ├── dist/
 │   ├── base/
 │   │   ├── devinux.js          # shared base class, `_d()` DOM helper, events
@@ -51,6 +52,7 @@ devinux-1.20.0/
 │   ├── default.scss            # SCSS source
 │   └── iransans/               # bundled IRANSans webfont (woff2, woff, ttf, eot)
 ├── package.json
+├── LICENSE
 └── README.md
 ```
 
@@ -201,16 +203,16 @@ document; pass an element or `d` wrapper for detached subtrees.
 
 ## Demo pages
 
-The site pages under the repository root are plain HTML pages powered by the compiled
+The site pages under `site/` are plain HTML pages powered by the compiled
 modules in `dist/`:
 
 | Page | Source | Description |
 | --- | --- | --- |
-| `index.html` | static | Landing page with a live component preview |
-| `demo.html` | `src/demo.ts` | Component explorer with variants, states and live samples |
-| `dashboard.html` | `src/dashboard.ts` | RTL Persian CRM dashboard demo built from the toolkit |
-| `docs.html` | `src/docs.ts` | Component reference with options, methods, events and previews |
-| `start.html` | static | Download and setup guide |
+| `site/index.html` | static | Landing page with a live component preview |
+| `site/demo.html` | `src/demo.ts` | Component explorer with variants, states and live samples |
+| `site/dashboard.html` | `src/dashboard.ts` | RTL Persian CRM dashboard demo built from the toolkit |
+| `site/docs.html` | `src/docs.ts` | Component reference with options, methods, events and previews |
+| `site/start.html` | static | Download and setup guide |
 
 Every system message (toasts and alerts) in the dashboard flows through NotifyCenter.
 
@@ -240,10 +242,16 @@ The download page serves `downloads/devinux-<version>.zip`; regenerate it after 
 npm run pack
 ```
 
+## License
+
+Devinux is free and open source software released under the [MIT License](./LICENSE).
+You may use, copy, modify, merge, publish, distribute, sublicense and sell copies of the
+toolkit, provided the copyright notice and permission notice are included in all copies.
+
 ## Change history
 
-Every release records its changes in `Agents/<version>.md` (one Markdown file per version,
-for example `Agents/1.20.0.md`) and in `log.json`. Models and contributors should read the
+Every release records its changes in `docs/Agents/<version>.md` (one Markdown file per version,
+for example `docs/Agents/1.20.1.md`) and in `docs/log.json`. Models and contributors should read the
 relevant `Agents/<version>.md` files to understand what changed in each version.
 
 ## Notes

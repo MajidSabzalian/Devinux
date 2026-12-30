@@ -4,7 +4,8 @@ This file is the **consumer guide** for using the Devinux UI Toolkit in an appli
 It is written for AI coding agents: follow the rules below, prefer the documented patterns,
 and verify exact option/method signatures in `dist/**/*.d.ts` when in doubt.
 
-- Version: **1.20.0**
+- Version: **1.20.1**
+- License: **MIT** (free and open source for everyone)
 - Runtime: native browser ES modules (`ES2022`), zero runtime dependencies
 - Language: TypeScript with `.d.ts` declarations, usable from plain JavaScript
 - Styling: `styles/default.css` (or `src/styles/default.css` inside this repository)
@@ -460,7 +461,7 @@ document.body.appendChild(tree.render().get(0)!);
 const lazyTree = new devinuxTreeView({
   ajax: true,
   fetcher: async ({ node, parentId, signal }) => {
-    const res = await fetch(`/api/tree?parentId=${parentId ?? ''}`, { signal });
+    const res = await fetch(`api/tree?parentId=${parentId ?? ''}`, { signal });
     return res.json(); // TreeViewNode[] or { nodes/children/items/data }
   }
 });
@@ -634,7 +635,7 @@ const grid = new devinuxGridView({
   columns: [{ key: 'name', header: 'Name' }],
   ajax: true,
   fetcher: async ({ page, pageSize, query, sortKey, sortDir, signal }) => {
-    const res = await fetch(`/api/items?page=${page}&pageSize=${pageSize}&q=${encodeURIComponent(query)}`, { signal });
+    const res = await fetch(`api/items?page=${page}&pageSize=${pageSize}&q=${encodeURIComponent(query)}`, { signal });
     return res.json(); // { rows, total? } or rows[]
   }
 });
@@ -676,10 +677,10 @@ const root = panel.getElement()!;
 - [ ] Untrusted values are not injected through HTML string options without escaping.
 - [ ] Verify TypeScript compilation (`npm run build`) and run the page in a browser with zero console errors after changes.
 
-For full per-option tables, live previews and more examples, see `docs.html` and `demo.html`.
+For full per-option tables, live previews and more examples, see `site/docs.html` and `site/demo.html`.
 
 ## 7. Change history
 
 Each release keeps a Markdown change record in `Agents/<version>.md` (for example
-`Agents/1.20.0.md`) alongside `log.json`. Read the relevant version files to understand
+`docs/Agents/1.20.1.md`) alongside `docs/log.json`. Read the relevant version files to understand
 what changed between toolkit releases.

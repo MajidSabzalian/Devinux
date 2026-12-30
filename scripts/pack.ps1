@@ -1,4 +1,4 @@
-# Builds the downloadable bundle that start.html links to.
+# Builds the downloadable bundle that site/start.html links to.
 # Usage: npm run pack    (optionally set DEVI_FULL=1 to rebuild first)
 $ErrorActionPreference = 'Stop'
 
@@ -26,6 +26,7 @@ Copy-Item -Path 'src\styles\default.scss' -Destination (Join-Path $stage 'styles
 Copy-Item -Path 'src\styles\iransans' -Destination (Join-Path $stage 'styles') -Recurse
 Copy-Item -Path 'package.json' -Destination $stage
 Copy-Item -Path 'README.md' -Destination $stage
+Copy-Item -Path 'LICENSE' -Destination $stage
 
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path $stage -DestinationPath $zip -Force

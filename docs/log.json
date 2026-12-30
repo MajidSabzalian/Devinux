@@ -404,5 +404,13 @@
       "document the inheritance in docs.html, README.md and devinux.runtime.agents.md and add a DOM helper demo group (component instanceof d)",
       "bump version to 1.20.0, rebuild and pack devinux-1.20.0.zip"
     ]
+  },
+  {
+    "ver": "1.20.1",
+    "items": [
+      "add MIT LICENSE file and set license to MIT in package.json and package-lock.json so the package carries an open-source license on npm",
+      "document the MIT license in README.md and devinux.runtime.agents.md and include LICENSE in the download bundle",
+      "bump version to 1.20.1 across package.json, package-lock.json, README.md, devinux.runtime.agents.md, index.html, intro.html and start.html"
+    ]
   }
 ]

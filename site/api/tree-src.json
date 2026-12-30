@@ -4,14 +4,14 @@
     "text": "controls",
     "icon": "folder",
     "lazy": true,
-    "url": "/api/tree-controls.json"
+    "url": "api/tree-controls.json"
   },
   {
     "id": "styles",
     "text": "styles",
     "icon": "folder",
     "lazy": true,
-    "url": "/api/tree-styles.json"
+    "url": "api/tree-styles.json"
   },
   {
     "id": "demo",

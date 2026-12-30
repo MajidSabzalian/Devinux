@@ -4,14 +4,14 @@
     "text": "src",
     "icon": "folder",
     "lazy": true,
-    "url": "/api/tree-src.json"
+    "url": "api/tree-src.json"
   },
   {
     "id": "dist",
     "text": "dist",
     "icon": "folder",
     "lazy": true,
-    "url": "/api/tree-dist.json"
+    "url": "api/tree-dist.json"
   },
   {
     "id": "package",

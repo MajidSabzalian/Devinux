@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Devinux Toolkits component reference with options, APIs and Page modal live previews">
   <title>Devinux Toolkits - Component Reference</title>
-  <link rel="stylesheet" href="src/styles/faw/css/all.min.css">
-  <link rel="stylesheet" href="src/styles/default.css">
-  <link rel="stylesheet" href="src/styles/site.css">
-  <link rel="stylesheet" href="src/styles/docs.css">
+  <link rel="stylesheet" href="../src/styles/faw/css/all.min.css">
+  <link rel="stylesheet" href="../src/styles/default.css">
+  <link rel="stylesheet" href="../src/styles/site.css">
+  <link rel="stylesheet" href="../src/styles/docs.css">
 </head>
 <body>
   <header class="site-header">
@@ -544,7 +544,7 @@ const remote = new devinuxListBox({
   isFilterable: true,
   pageSize: 5,
   fetcher: async context => {
-    const res = await fetch(`/api/cities?q=${context.query}&page=${context.page}`, {
+    const res = await fetch(`api/cities?q=${context.query}&page=${context.page}`, {
       signal: context.signal
     });
     return res.json(); // { items: ListBoxItem[], total: number }
@@ -730,7 +730,7 @@ const country = new devinuxComboBox({
 
 // AJAX endpoint with page based pagination
 const city = new devinuxComboBox({
-  url: '/api/cities',
+  url: 'api/cities',
   pageSize: 20,
   queryParam: 'q',
   pageParam: 'page',
@@ -742,7 +742,7 @@ const city = new devinuxComboBox({
 
 // Pagination without infinite scroll: shows a "Load more" button
 const paged = new devinuxComboBox({
-  url: '/api/cities',
+  url: 'api/cities',
   infiniteScroll: false,
   moreText: 'Load more'
 });
@@ -761,7 +761,7 @@ document.body.appendChild(country.render().get(0)!);</code></pre>
 //
 // For a different shape pass a mapper:
 new devinuxComboBox({
-  url: '/api/cities',
+  url: 'api/cities',
   responseMapper: data =&gt; ({
     items: data.rows.map(row =&gt; ({ label: row.city, value: row.code })),
     total: data.meta.total,
@@ -2163,7 +2163,7 @@ const upgraded = devinuxPanel.from('#sidebar', { height: 260 });</code></pre>
 
 const tree = new devinuxTreeView({
   ajax: true,
-  url: '/api/tree',
+  url: 'api/tree',
   params: { tenantId: 'main' },
   nodeParam: 'parentId'
 });
@@ -2174,7 +2174,7 @@ document.body.appendChild(tree.render().get(0)!);
 const remoteTree = new devinuxTreeView({
   ajax: true,
   fetcher: async ({ node, parentId, signal }) => {
-    const response = await fetch(`/api/tree?parentId=${parentId ?? ''}`, { signal });
+    const response = await fetch(`api/tree?parentId=${parentId ?? ''}`, { signal });
     return await response.json();
   }
 });</code></pre>
@@ -2757,6 +2757,6 @@ document.body.appendChild(email.render().get(0)!);</code></pre>
       sections.forEach(section => observer.observe(section));
     }
   </script>
-  <script type="module" src="dist/docs.js"></script>
+  <script type="module" src="../dist/docs.js"></script>
 </body>
 </html>
